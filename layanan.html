@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan &amp; Harga — Amany Creative</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F4F8FC;
+      background-image: radial-gradient(#BFDBFE 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .fly-in { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fly-in.will-fly { opacity: 0; transform: translateY(24px); }
+    .fly-in.is-visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+
+    .blue-card {
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .blue-card:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -16px rgba(29, 78, 216, 0.18); }
+    .blue-card.selected-card { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18); }
+    .canvas-preview { transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Tambahan interaktif */
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
+      100% { box-shadow: 0 0 0 18px rgba(37, 99, 235, 0); }
+    }
+    .recommend-pulse { animation: pulseRing 0.9s ease-out 3; border-color: #2563EB; }
+    @keyframes cardIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    .card-in { animation: cardIn 0.35s ease; }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .shake { animation: shake 0.3s ease 2; }
+    #toast { transition: opacity 0.3s ease, transform 0.3s ease; }
+    #toast.hide-toast { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
+    #toTop { transition: opacity 0.3s ease, transform 0.3s ease; }
+    #toTop.hidden-btn { opacity: 0; transform: translateY(16px); pointer-events: none; }
+    #scrollBar { transform-origin: left; transform: scaleX(0); }
+  </style>
+</head>
+<body class="text-slate-900 antialiased relative overflow-x-hidden">
+
+  <!-- Progress bar scroll -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-[60]"><div id="scrollBar" class="h-full bg-gradient-to-r from-blue-600 to-sky-400"></div></div>
+
+  <!-- Aksen Cahaya Biru Lembut -->
+  <div class="pointer-events-none fixed -top-32 -left-32 w-96 h-96 bg-blue-300/35 rounded-full blur-3xl -z-10"></div>
+  <div class="pointer-events-none fixed top-1/2 -right-32 w-96 h-96 bg-sky-200/45 rounded-full blur-3xl -z-10"></div>
+
+  <!-- FLOATING PILL NAVBAR (5 HALAMAN) -->
+  <div class="sticky top-4 z-50 px-4">
+    <header class="max-w-5xl mx-auto bg-white/85 backdrop-blur-xl border border-blue-100 shadow-lg shadow-blue-950/5 rounded-full px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center">AC</span>
+        <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900">Amany<span class="text-blue-600">Creative</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="index.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Home</a>
+        <a href="layanan.html" class="px-4 py-1.5 rounded-full bg-blue-700 text-white font-semibold">Layanan</a>
+        <a href="portofolio.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Portofolio</a>
+        <a href="blog.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Blog</a>
+        <a href="tentang.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Tentang Kami</a>
+      </nav>
+
+      <a href="#order" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition flex items-center gap-1.5">
+        <span>Order Brief</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </header>
+
+    <nav class="md:hidden max-w-lg mx-auto mt-2 bg-white/95 backdrop-blur-md border border-blue-100 rounded-full p-1 flex justify-between text-[11px] font-semibold shadow-sm overflow-x-auto">
+      <a href="index.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Home</a>
+      <a href="layanan.html" class="flex-1 text-center py-1.5 px-2 rounded-full bg-blue-700 text-white">Layanan</a>
+      <a href="portofolio.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Portofolio</a>
+      <a href="blog.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Blog</a>
+      <a href="tentang.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Tentang</a>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 space-y-12">
+
+    <!-- HEADER + FILTER KATEGORI -->
+    <section class="text-center max-w-2xl mx-auto space-y-4">
+      <h1 class="fly-in text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Layanan &amp; Daftar Harga
+      </h1>
+      <p class="fly-in delay-1 text-slate-600 text-sm">
+        Klik paket untuk hitung DP 50% &amp; otomatis isi form order.
+      </p>
+
+      <!-- Filter Pill -->
+      <div class="fly-in delay-2 flex flex-wrap justify-center gap-2 pt-1">
+        <button type="button" onclick="filterPaket('all', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-blue-700 text-white">Semua</button>
+        <button type="button" onclick="filterPaket('poster', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-blue-100 hover:bg-blue-50">Poster</button>
+        <button type="button" onclick="filterPaket('infografis', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-blue-100 hover:bg-blue-50">Infografis</button>
+        <button type="button" onclick="filterPaket('bundling', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-blue-100 hover:bg-blue-50">Bundling</button>
+      </div>
+
+      <!-- Statistik angka berjalan (BARU) -->
+      <div class="fly-in flex flex-wrap justify-center gap-2 pt-1 text-xs font-bold text-blue-900">
+        <span class="bg-white border border-blue-100 rounded-full px-3.5 py-1.5"><span data-count="14">0</span> Karya Portofolio</span>
+        <span class="bg-white border border-blue-100 rounded-full px-3.5 py-1.5"><span data-count="2">0</span>x Revisi Minor</span>
+        <span class="bg-white border border-blue-100 rounded-full px-3.5 py-1.5">DP <span data-count="50">0</span>%</span>
+      </div>
+    </section>
+
+    <!-- BANTU PILIH PAKET (BARU) -->
+    <section class="fly-in bg-white border border-blue-100 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+      <div class="shrink-0">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600">Bingung Pilih?</span>
+        <div class="text-sm font-extrabold text-slate-900">Kamu butuh desain untuk apa?</div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="rekomendasi(0, 'Untuk tugas kuliah, Poster Tugas / Standar paling pas.')" class="px-4 py-2 rounded-full text-xs font-bold bg-blue-50 hover:bg-blue-700 hover:text-white text-blue-900 transition">Tugas kuliah</button>
+        <button type="button" onclick="rekomendasi(1, 'Untuk acara atau promo, pilih Poster Event / Komersial.')" class="px-4 py-2 rounded-full text-xs font-bold bg-blue-50 hover:bg-blue-700 hover:text-white text-blue-900 transition">Acara / Promo</button>
+        <button type="button" onclick="rekomendasi(2, 'Untuk data dan riset, pilih paket Infografis.')" class="px-4 py-2 rounded-full text-xs font-bold bg-blue-50 hover:bg-blue-700 hover:text-white text-blue-900 transition">Data &amp; Riset</button>
+        <button type="button" onclick="rekomendasi(3, 'Butuh banyak desain? Bundling 3 Desain lebih hemat.')" class="px-4 py-2 rounded-full text-xs font-bold bg-blue-50 hover:bg-blue-700 hover:text-white text-blue-900 transition">Banyak desain</button>
+      </div>
+    </section>
+
+    <!-- DAFTAR PAKET LAYANAN INTERAKTIF -->
+    <section id="paketGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <!-- Paket 1 -->
+      <article data-cat="poster" onclick="pilihPaketCard(this, 'Poster Tugas / Standar (Rp15rb–25rb)', 15000, 25000)" class="fly-in blue-card cursor-pointer bg-white border border-blue-100 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-[10px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full mb-1">Tugas • 1–2 Hari</span>
+          <h2 class="text-base font-bold text-slate-900">Poster Tugas / Standar</h2>
+          <p class="text-xs text-slate-500 mt-0.5">A4 / A3 / Feed • 2x Revisi • PNG &amp; PDF</p>
+          <button type="button" onclick="event.stopPropagation(); toggleDetail(this)" class="mt-2 text-[11px] font-bold text-blue-600 hover:underline">Lihat detail &#9662;</button>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-base sm:text-lg font-extrabold text-blue-700">Rp15rb–25rb</div>
+          <span class="inline-block mt-1.5 text-[11px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Pilih &rarr;</span>
+        </div>
+        <div class="detail hidden w-full border-t border-blue-100 pt-3 text-xs text-slate-600 space-y-1">
+          <p>&#10003; Cocok untuk tugas kuliah, presentasi, dan publikasi event kampus.</p>
+          <p>&#10003; Ukuran sosmed atau cetak, hasil dikirim dalam PNG &amp; PDF.</p>
+          <p>&#10003; Termasuk 2x revisi minor dan konsultasi lewat WhatsApp.</p>
+        </div>
+      </article>
+
+      <!-- Paket 2 -->
+      <article data-cat="poster" onclick="pilihPaketCard(this, 'Poster Event / Komersial (Rp25rb–35rb)', 25000, 35000)" class="fly-in blue-card cursor-pointer bg-white border border-blue-100 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-[10px] font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full mb-1">Acara &amp; Promo • 1–2 Hari</span>
+          <h2 class="text-base font-bold text-slate-900">Poster Event / Komersial</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Sosmed / Cetak A3 • 2x Revisi • Siap Cetak</p>
+          <button type="button" onclick="event.stopPropagation(); toggleDetail(this)" class="mt-2 text-[11px] font-bold text-blue-600 hover:underline">Lihat detail &#9662;</button>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-base sm:text-lg font-extrabold text-blue-700">Rp25rb–35rb</div>
+          <span class="inline-block mt-1.5 text-[11px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Pilih &rarr;</span>
+        </div>
+        <div class="detail hidden w-full border-t border-blue-100 pt-3 text-xs text-slate-600 space-y-1">
+          <p>&#10003; Untuk seminar, webinar, acara kampus, dan poster promosi produk.</p>
+          <p>&#10003; Siap cetak A3 atau siap unggah ke sosmed.</p>
+          <p>&#10003; Termasuk 2x revisi minor.</p>
+        </div>
+      </article>
+
+      <!-- Paket 3 -->
+      <article data-cat="infografis" onclick="pilihPaketCard(this, 'Infografis Sederhana / Kompleks (Rp25rb–55rb)', 25000, 55000)" class="fly-in blue-card cursor-pointer bg-white border border-blue-100 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full mb-1">Visual Data &amp; Riset</span>
+          <h2 class="text-base font-bold text-slate-900">Infografis Sederhana / Kompleks</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Ikon &amp; Bagan • 2x Revisi • Resolusi Tinggi</p>
+          <button type="button" onclick="event.stopPropagation(); toggleDetail(this)" class="mt-2 text-[11px] font-bold text-blue-600 hover:underline">Lihat detail &#9662;</button>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-base sm:text-lg font-extrabold text-blue-700">Rp25rb–55rb</div>
+          <span class="inline-block mt-1.5 text-[11px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Pilih &rarr;</span>
+        </div>
+        <div class="detail hidden w-full border-t border-blue-100 pt-3 text-xs text-slate-600 space-y-1">
+          <p>&#10003; Sederhana: poin materi ringkas dengan ikon dan alur baca rapi.</p>
+          <p>&#10003; Kompleks: data riset padat, bagan alur berlapis, dan visualisasi mendalam.</p>
+          <p>&#10003; Resolusi tinggi dengan 2x revisi minor.</p>
+        </div>
+      </article>
+
+      <!-- Paket 4 -->
+      <article data-cat="bundling" onclick="pilihPaketCard(this, 'Paket Bundling 3 Desain (Rp50rb–75rb)', 50000, 75000)" class="fly-in blue-card cursor-pointer bg-blue-950 text-white border border-blue-900 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-[10px] font-bold text-sky-300 bg-blue-900 px-2.5 py-0.5 rounded-full mb-1">Hemat • 3 Desain</span>
+          <h2 class="text-base font-bold text-white">Paket Bundling 3 Desain</h2>
+          <p class="text-xs text-blue-200/85 mt-0.5">Campur Poster &amp; Infografis • 1 Tema</p>
+          <button type="button" onclick="event.stopPropagation(); toggleDetail(this)" class="mt-2 text-[11px] font-bold text-sky-300 hover:underline">Lihat detail &#9662;</button>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-base sm:text-lg font-extrabold text-sky-300">Rp50rb–75rb</div>
+          <span class="inline-block mt-1.5 text-[11px] font-bold text-blue-950 bg-sky-400 px-3 py-1 rounded-full">Pilih &rarr;</span>
+        </div>
+        <div class="detail hidden w-full border-t border-blue-800 pt-3 text-xs text-blue-100/90 space-y-1">
+          <p>&#10003; Tiga desain poster atau infografis sekaligus dalam satu tema visual.</p>
+          <p>&#10003; Lebih hemat dibanding memesan satuan.</p>
+          <p>&#10003; Tampilan konsisten untuk konten sosmed atau presentasi.</p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- KALKULATOR DP 50% & PRATINJAU UKURAN RINGKAS -->
+    <section class="fly-in grid grid-cols-1 md:grid-cols-12 gap-5">
+      <!-- Kalkulator DP -->
+      <div class="md:col-span-7 bg-white border border-blue-100 rounded-3xl p-6 flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600">Simulasi Cepat</span>
+            <h3 id="simNama" class="text-base font-extrabold text-slate-900">Poster Tugas / Standar</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="ubahJumlah(-1)" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-700 text-blue-900 hover:text-white font-bold transition">&minus;</button>
+            <span id="simQty" class="text-sm font-extrabold w-5 text-center">1</span>
+            <button type="button" onclick="ubahJumlah(1)" class="w-8 h-8 rounded-full bg-blue-700 text-white font-bold transition">+</button>
+          </div>
+        </div>
+
+        <!-- Tambahan opsional (BARU) -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-addon="kilat" onclick="toggleAddon('kilat')" class="addon-btn px-3 py-1.5 rounded-full text-[11px] font-bold border border-blue-100 bg-white text-slate-600 hover:bg-blue-50 transition">+ Kilat 1 hari (+Rp10rb)</button>
+          <button type="button" data-addon="revisi" onclick="toggleAddon('revisi')" class="addon-btn px-3 py-1.5 rounded-full text-[11px] font-bold border border-blue-100 bg-white text-slate-600 hover:bg-blue-50 transition">+ Revisi ekstra (+Rp5rb)</button>
+          <button type="button" data-addon="source" onclick="toggleAddon('source')" class="addon-btn px-3 py-1.5 rounded-full text-[11px] font-bold border border-blue-100 bg-white text-slate-600 hover:bg-blue-50 transition">+ File editable (+Rp10rb)</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="bg-blue-50/70 rounded-2xl p-3">
+            <div class="text-[11px] text-slate-500">Estimasi</div>
+            <div id="simTotal" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">Rp15rb–25rb</div>
+          </div>
+          <div class="bg-blue-700 text-white rounded-2xl p-3">
+            <div class="text-[11px] text-sky-200">DP 50%</div>
+            <div id="simDp" class="text-sm sm:text-base font-extrabold mt-0.5">Rp7.5rb–12.5rb</div>
+          </div>
+          <div class="bg-blue-50/70 rounded-2xl p-3">
+            <div class="text-[11px] text-slate-500">Revisi</div>
+            <div id="simRevisi" class="text-sm sm:text-base font-extrabold text-blue-700 mt-0.5">2x Minor</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pratinjau Ukuran Klik-Cepat -->
+      <div class="md:col-span-5 bg-white border border-blue-100 rounded-3xl p-6 flex items-center justify-between gap-4">
+        <div class="space-y-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600">Cek Ukuran</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setPreviewSize('1:1', 'w-20 h-20', 'Feed IG (1:1)')" class="size-pill px-3 py-1 rounded-full text-xs font-bold bg-blue-700 text-white">1:1</button>
+            <button type="button" onclick="setPreviewSize('4:5', 'w-16 h-20', 'Poster IG (4:5)')" class="size-pill px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-900">4:5</button>
+            <button type="button" onclick="setPreviewSize('9:16', 'w-12 h-[85px]', 'Story / Reels (9:16)')" class="size-pill px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-900">9:16</button>
+            <button type="button" onclick="setPreviewSize('A4/A3', 'w-16 h-24', 'Cetak A4 / A3')" class="size-pill px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-900">A4/A3</button>
+          </div>
+          <div id="sizeLabelText" class="text-xs font-semibold text-slate-600">Feed IG (1:1)</div>
+          <button type="button" onclick="pakaiUkuran()" class="text-[11px] font-bold text-blue-600 hover:underline">Pakai ukuran ini di form &darr;</button>
+        </div>
+
+        <div class="w-28 h-28 rounded-2xl bg-blue-50/70 flex items-center justify-center shrink-0">
+          <div id="canvasBox" class="canvas-preview w-20 h-20 rounded-xl bg-gradient-to-br from-blue-700 to-sky-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow">
+            1:1
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALUR SINGKAT -->
+    <section class="fly-in bg-white border border-blue-100 rounded-3xl p-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center shrink-0">1</span>
+          <div class="text-xs"><strong class="text-slate-900">Kirim Brief</strong> • Isi materi &amp; ukuran</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center shrink-0">2</span>
+          <div class="text-xs"><strong class="text-slate-900">DP 50%</strong> • Transfer / QRIS</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center shrink-0">3</span>
+          <div class="text-xs"><strong class="text-slate-900">Revisi &amp; Final</strong> • PNG &amp; PDF siap pakai</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM ORDER BRIEF -->
+    <section id="order" class="fly-in bg-white border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Form Order Brief</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Otomatis terkirim ke WhatsApp admin.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="isiChip('A4 Vertikal')" class="px-3 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold transition">+ A4 Vertikal</button>
+          <button type="button" onclick="isiChip('Feed 1:1')" class="px-3 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold transition">+ Feed 1:1</button>
+          <button type="button" onclick="isiChip('Cetak A3')" class="px-3 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold transition">+ Cetak A3</button>
+        </div>
+      </div>
+
+      <div>
+        <!-- Kelengkapan brief (BARU) -->
+        <div class="mb-5">
+          <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
+            <span id="briefMsg" class="text-slate-500">Isi brief kamu</span>
+            <span id="briefPct" class="text-blue-700">20%</span>
+          </div>
+          <div class="h-2 rounded-full bg-blue-50 overflow-hidden"><div id="briefBar" class="h-full rounded-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-500" style="width:20%"></div></div>
+        </div>
+        <form id="briefForm" novalidate class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nama" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Pemesan</label>
+              <input type="text" id="nama" required placeholder="Contoh: Rina / UMKM Kopi" class="w-full rounded-2xl border border-blue-100 bg-slate-50/70 px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label for="paket" class="block text-xs font-bold text-slate-700 mb-1.5">Pilihan Layanan</label>
+              <select id="paket" class="w-full rounded-2xl border border-blue-100 bg-slate-50/70 px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                <option value="Poster Tugas / Standar (Rp15rb–25rb)">Poster Tugas / Standar (Rp15rb–25rb)</option>
+                <option value="Poster Event / Komersial (Rp25rb–35rb)">Poster Event / Komersial (Rp25rb–35rb)</option>
+                <option value="Infografis Sederhana / Kompleks (Rp25rb–55rb)">Infografis Sederhana / Kompleks (Rp25rb–55rb)</option>
+                <option value="Paket Bundling 3 Desain (Rp50rb–75rb)">Paket Bundling 3 Desain (Rp50rb–75rb)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="ukuran" class="block text-xs font-bold text-slate-700 mb-1.5">Ukuran / Format</label>
+              <input type="text" id="ukuran" placeholder="Contoh: A4 Vertikal / 1:1 IG / A3" class="w-full rounded-2xl border border-blue-100 bg-slate-50/70 px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label for="deadline" class="block text-xs font-bold text-slate-700 mb-1.5">Target Selesai</label>
+              <input type="text" id="deadline" placeholder="Contoh: Besok sore / 2 hari lagi" class="w-full rounded-2xl border border-blue-100 bg-slate-50/70 px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button type="button" onclick="isiDeadline('Hari ini')" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold transition">Hari ini</button>
+                <button type="button" onclick="isiDeadline('Besok')" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold transition">Besok</button>
+                <button type="button" onclick="isiDeadline('2 hari lagi')" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold transition">2 hari</button>
+                <button type="button" onclick="isiDeadline('Minggu ini')" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold transition">Minggu ini</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="catatan" class="block text-xs font-bold text-slate-700">Isi Materi &amp; Nuansa Warna</label>
+              <span id="charCount" class="text-[11px] text-slate-400">0 karakter</span>
+            </div>
+            <textarea id="catatan" rows="3" required placeholder="Judul desain, poin teks utama, dan warna..." class="w-full rounded-2xl border border-blue-100 bg-slate-50/70 px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+
+          <button type="submit" id="kirimBtn" class="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold px-7 py-3 rounded-full transition">
+            Kirim Brief ke WhatsApp &rarr;
+          </button>
+        </form>
+
+        
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER LENGKAP BIRU NAVY -->
+  <footer class="fly-in bg-blue-950 text-blue-100 pt-14 pb-10 px-4 sm:px-6 mt-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-blue-900">
+
+        <div class="md:col-span-5">
+          <a href="index.html" class="flex items-center gap-2.5 mb-4">
+            <span class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold text-xs flex items-center justify-center">AC</span>
+            <span class="font-bold text-xl text-white tracking-tight">Amany<span class="text-sky-400">Creative</span></span>
+          </a>
+          <p class="text-sm text-blue-200/80 leading-relaxed max-w-sm mb-5">
+            Jasa desain grafis yang mengubah informasi rumit menjadi poster dan infografis yang menarik serta mudah dipahami untuk mahasiswa, akademisi, dan UMKM.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="bg-blue-900 text-blue-100 px-3 py-1.5 rounded-full">Transfer</span>
+            <span class="bg-blue-900 text-blue-100 px-3 py-1.5 rounded-full">QRIS (DP 50%)</span>
+            <span class="bg-blue-900 text-blue-100 px-3 py-1.5 rounded-full">Konsultasi WA</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Halaman</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="layanan.html" class="text-sky-300 font-semibold">Layanan &amp; Harga</a></li>
+            <li><a href="portofolio.html" class="hover:text-white transition">Portofolio</a></li>
+            <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
+            <li><a href="tentang.html" class="hover:text-white transition">Tentang Kami</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h3 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Paket &amp; Pemesanan</h3>
+          <ul class="space-y-2 text-sm text-blue-200/80 mb-5">
+            <li>• Poster Tugas / Standar (Rp15rb–25rb)</li>
+            <li>• Poster Event / Komersial (Rp25rb–35rb)</li>
+            <li>• Infografis Sederhana &amp; Kompleks (Rp25rb–55rb)</li>
+            <li>• Paket Bundling 3 Desain (Rp50rb–75rb)</li>
+          </ul>
+          <a href="#order" class="inline-block bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-3 rounded-full transition">
+            Isi Order Brief &rarr;
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-300/70">
+        <p>&copy; 2026 Amany Creative. Etalase Portofolio &amp; Pusat Pemesanan Desain Grafis.</p>
+        <p>Ukuran Sosmed / Cetak • Revisi Minor • Pembayaran DP 50%</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast & tombol ke atas -->
+  <div id="toast" class="hide-toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-blue-950 text-white text-xs font-semibold px-5 py-3 rounded-full shadow-xl max-w-[90vw] text-center"></div>
+  <button id="toTop" type="button" aria-label="Kembali ke atas" class="hidden-btn fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-950/25">&uarr;</button>
+
+  <script>
+    let currentMin = 15000;
+    let currentMax = 25000;
+    let currentQty = 1;
+    let currentPreview = 'Feed 1:1';
+    const addonList = {
+      kilat: { label: 'Kilat 1 hari', harga: 10000, on: false },
+      revisi: { label: 'Revisi ekstra', harga: 5000, on: false },
+      source: { label: 'File editable', harga: 10000, on: false }
+    };
+
+    // Toast
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hide-toast');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hide-toast'), 2600);
+    }
+
+    function formatShortRp(val) {
+      const rb = val / 1000;
+      return 'Rp' + (Number.isInteger(rb) ? rb : rb.toFixed(1)) + 'rb';
+    }
+
+    // Angka berjalan pada hasil simulasi
+    const shown = { tot: [15000, 25000], dp: [7500, 12500] };
+    const animToken = { tot: 0, dp: 0 };
+    function animateTo(key, id, a, b) {
+      const from = shown[key].slice();
+      const token = ++animToken[key];
+      const t0 = performance.now();
+      function step(now) {
+        if (token !== animToken[key]) return;
+        const p = Math.min(1, (now - t0) / 400);
+        const e = 1 - Math.pow(1 - p, 3);
+        const v = [from[0] + (a - from[0]) * e, from[1] + (b - from[1]) * e];
+        shown[key] = v;
+        document.getElementById(id).textContent = `${formatShortRp(v[0])}–${formatShortRp(v[1]).replace('Rp', '')}`;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function addonTotal() {
+      return Object.values(addonList).reduce((s, a) => s + (a.on ? a.harga : 0), 0);
+    }
+
+    function updateSimulasi() {
+      const extra = addonTotal();
+      const totMin = currentMin * currentQty + extra;
+      const totMax = currentMax * currentQty + extra;
+      document.getElementById('simQty').textContent = currentQty;
+      document.getElementById('simRevisi').textContent = (addonList.revisi.on ? 3 : 2) + 'x Minor';
+      animateTo('tot', 'simTotal', totMin, totMax);
+      animateTo('dp', 'simDp', totMin * 0.5, totMax * 0.5);
+      updatePreview();
+    }
+
+    function toggleAddon(key) {
+      addonList[key].on = !addonList[key].on;
+      document.querySelectorAll('.addon-btn').forEach((b) => {
+        const on = addonList[b.dataset.addon].on;
+        b.className = 'addon-btn px-3 py-1.5 rounded-full text-[11px] font-bold border transition ' +
+          (on ? 'border-blue-700 bg-blue-700 text-white' : 'border-blue-100 bg-white text-slate-600 hover:bg-blue-50');
+      });
+      updateSimulasi();
+    }
+
+    function pilihPaketCard(el, namaPaket, minHarga, maxHarga, noScroll) {
+      document.querySelectorAll('#paketGrid article').forEach((card) => card.classList.remove('selected-card'));
+      el.classList.add('selected-card');
+
+      currentMin = minHarga;
+      currentMax = maxHarga;
+      document.getElementById('simNama').textContent = namaPaket.split(' (')[0];
+      document.getElementById('paket').value = namaPaket;
+      updateSimulasi();
+      showToast('Paket dipilih: ' + namaPaket.split(' (')[0]);
+
+      if (!noScroll) document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function ubahJumlah(delta) {
+      currentQty = Math.max(1, Math.min(20, currentQty + delta));
+      updateSimulasi();
+    }
+
+    function filterPaket(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach((b) => {
+        b.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-blue-100 hover:bg-blue-50';
+      });
+      btn.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-blue-700 text-white';
+
+      document.querySelectorAll('#paketGrid article').forEach((card) => {
+        const tampil = (cat === 'all' || card.dataset.cat === cat);
+        card.style.display = tampil ? 'flex' : 'none';
+        if (tampil) { card.classList.remove('card-in'); void card.offsetWidth; card.classList.add('card-in'); }
+      });
+    }
+
+    // Detail paket yang bisa dibuka-tutup
+    function toggleDetail(btn) {
+      const d = btn.closest('article').querySelector('.detail');
+      const buka = d.classList.toggle('hidden') === false;
+      btn.innerHTML = buka ? 'Tutup detail &#9652;' : 'Lihat detail &#9662;';
+    }
+
+    // Bantu pilih paket
+    function rekomendasi(idx, pesan) {
+      filterPaket('all', document.querySelector('.filter-btn'));
+      const card = document.querySelectorAll('#paketGrid article')[idx];
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.remove('recommend-pulse'); void card.offsetWidth; card.classList.add('recommend-pulse');
+      const m = card.getAttribute('onclick').match(/'([^']+)',\s*(\d+),\s*(\d+)/);
+      pilihPaketCard(card, m[1], +m[2], +m[3], true);
+      showToast(pesan);
+    }
+
+    function setPreviewSize(label, sizeCls, desc) {
+      const box = document.getElementById('canvasBox');
+      box.className = `canvas-preview ${sizeCls} rounded-xl bg-gradient-to-br from-blue-700 to-sky-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow`;
+      box.textContent = label;
+      document.getElementById('sizeLabelText').textContent = desc;
+      currentPreview = desc;
+
+      document.querySelectorAll('.size-pill').forEach((p) => {
+        p.className = p.textContent.trim() === label
+          ? 'size-pill px-3 py-1 rounded-full text-xs font-bold bg-blue-700 text-white'
+          : 'size-pill px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-900';
+      });
+    }
+
+    function pakaiUkuran() {
+      isiChip(currentPreview);
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function isiChip(ukuranText) {
+      document.getElementById('ukuran').value = ukuranText;
+      updatePreview();
+      showToast('Ukuran diisi: ' + ukuranText);
+    }
+
+    // Pratinjau pesan WhatsApp langsung
+    function buildPesan() {
+      const v = (id) => document.getElementById(id).value.trim();
+      const tambahan = Object.values(addonList).filter((a) => a.on).map((a) => a.label).join(', ') || '-';
+      return `Halo Amany Creative, saya mau order desain:\n` +
+        `• Nama: ${v('nama') || '-'}\n` +
+        `• Layanan: ${v('paket')}${currentQty > 1 ? ' x' + currentQty : ''}\n` +
+        `• Ukuran: ${v('ukuran') || '-'}\n` +
+        `• Target Selesai: ${v('deadline') || '-'}\n` +
+        `• Tambahan: ${tambahan}\n` +
+        `• Brief: ${v('catatan') || '-'}`;
+    }
+
+    function isiDeadline(teks) {
+      document.getElementById('deadline').value = teks;
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const ids = ['nama', 'ukuran', 'deadline', 'catatan'];
+      const terisi = ids.filter((id) => document.getElementById(id).value.trim()).length + 1;
+      const pct = Math.round((terisi / 5) * 100);
+      document.getElementById('briefBar').style.width = pct + '%';
+      document.getElementById('briefPct').textContent = pct + '%';
+      document.getElementById('briefMsg').textContent =
+        pct === 100 ? 'Brief lengkap, siap dikirim!' : pct >= 60 ? 'Sedikit lagi lengkap' : 'Isi brief kamu';
+      ['nama', 'catatan'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el.value.trim()) el.classList.remove('border-red-400');
+      });
+      document.getElementById('charCount').textContent = document.getElementById('catatan').value.length + ' karakter';
+    }
+
+    ['nama', 'paket', 'ukuran', 'deadline', 'catatan'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', updatePreview);
+      el.addEventListener('change', updatePreview);
+    });
+    updatePreview();
+
+    document.getElementById('briefForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let lengkap = true;
+      ['nama', 'catatan'].forEach((id) => {
+        const el = document.getElementById(id);
+        const kosong = !el.value.trim();
+        el.classList.toggle('border-red-400', kosong);
+        if (kosong) {
+          lengkap = false;
+          el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+        }
+      });
+      if (!lengkap) { showToast('Lengkapi nama dan isi materi dulu ya'); return; }
+
+      const btn = document.getElementById('kirimBtn');
+      const url = `https://wa.me/6285647389408?text=${encodeURIComponent(buildPesan())}`;
+      btn.disabled = true;
+      btn.textContent = 'Membuka WhatsApp...';
+      const w = window.open(url, '_blank');
+      if (!w) window.location.href = url;
+      setTimeout(() => { btn.disabled = false; btn.innerHTML = 'Kirim Brief ke WhatsApp &rarr;'; }, 2500);
+    });
+
+    // Efek fly-in
+    const flyElements = document.querySelectorAll('.fly-in');
+    if ('IntersectionObserver' in window) {
+      flyElements.forEach((el) => el.classList.add('will-fly'));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+      flyElements.forEach((el) => observer.observe(el));
+    }
+
+    // Angka statistik berjalan
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = +el.dataset.count;
+      const t0 = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / 1200);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+
+    // Progress bar scroll & tombol ke atas
+    const scrollBar = document.getElementById('scrollBar');
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      toTop.classList.toggle('hidden-btn', window.scrollY < 400);
+    }, { passive: true });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog &amp; Artikel — Amany Creative</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F4F8FC;
+      background-image: radial-gradient(#BFDBFE 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .fly-in { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fly-in.will-fly { opacity: 0; transform: translateY(24px); }
+    .fly-in.is-visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+
+    .blue-card { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease; }
+    .blue-card:hover { transform: translateY(-5px); box-shadow: 0 20px 38px -16px rgba(29, 78, 216, 0.16); }
+
+    @keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+    .card-in { animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.3s ease; }
+    @keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    .marquee-track { display: flex; width: max-content; animation: marqueeScroll 28s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+    #toast { transition: opacity 0.3s ease, transform 0.3s ease; }
+    #toast.hide-toast { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
+    #toTop { transition: opacity 0.3s ease, transform 0.3s ease; }
+    #toTop.hidden-btn { opacity: 0; transform: translateY(16px); pointer-events: none; }
+    #scrollBar { transform-origin: left; transform: scaleX(0); }
+  </style>
+</head>
+<body class="text-slate-900 antialiased relative overflow-x-hidden">
+
+  <!-- Progress bar scroll -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-[60]"><div id="scrollBar" class="h-full bg-gradient-to-r from-blue-600 to-sky-400"></div></div>
+
+  <!-- Aksen Cahaya Biru Lembut -->
+  <div class="pointer-events-none fixed -top-32 -left-32 w-96 h-96 bg-blue-300/35 rounded-full blur-3xl -z-10"></div>
+  <div class="pointer-events-none fixed top-1/2 -right-32 w-96 h-96 bg-sky-200/45 rounded-full blur-3xl -z-10"></div>
+
+  <!-- FLOATING PILL NAVBAR (5 HALAMAN) -->
+  <div class="sticky top-4 z-50 px-4">
+    <header class="max-w-5xl mx-auto bg-white/85 backdrop-blur-xl border border-blue-100 shadow-lg shadow-blue-950/5 rounded-full px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center">AC</span>
+        <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900">Amany<span class="text-blue-600">Creative</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="index.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Home</a>
+        <a href="layanan.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Layanan</a>
+        <a href="portofolio.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Portofolio</a>
+        <a href="blog.html" class="px-4 py-1.5 rounded-full bg-blue-700 text-white font-semibold">Blog</a>
+        <a href="tentang.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Tentang Kami</a>
+      </nav>
+
+      <a href="layanan.html#order" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition flex items-center gap-1.5">
+        <span>Order Brief</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </header>
+
+    <nav class="md:hidden max-w-lg mx-auto mt-2 bg-white/95 backdrop-blur-md border border-blue-100 rounded-full p-1 flex justify-between text-[11px] font-semibold shadow-sm overflow-x-auto">
+      <a href="index.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Home</a>
+      <a href="layanan.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Layanan</a>
+      <a href="portofolio.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Portofolio</a>
+      <a href="blog.html" class="flex-1 text-center py-1.5 px-2 rounded-full bg-blue-700 text-white">Blog</a>
+      <a href="tentang.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Tentang</a>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 space-y-12">
+
+    <!-- Header Blog -->
+    <section class="text-center max-w-3xl mx-auto">
+      <div class="fly-in inline-flex items-center gap-2 bg-white border border-blue-200/80 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-800 shadow-sm mb-5">
+        <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+        <span><span data-count="5">0</span> Artikel Lengkap • Klik Kartu untuk Membaca Selengkapnya</span>
+      </div>
+
+      <h1 class="fly-in delay-1 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-4">
+        Blog &amp; Artikel <span class="text-blue-600">Amany Creative</span>
+      </h1>
+
+      <p class="fly-in delay-2 text-slate-600 text-base sm:text-lg leading-relaxed">
+        Wawasan praktis seputar visual feeds Instagram untuk penjualan, identitas brand &amp; logo UMKM, tips membuat poster, infografis edukatif, hingga brand kit yang konsisten.
+      </p>
+    </section>
+
+    <!-- Ticker topik -->
+    <div class="fly-in overflow-hidden bg-white/85 backdrop-blur border border-blue-100 rounded-full py-3 shadow-sm">
+      <div class="marquee-track items-center gap-8 text-xs sm:text-sm font-bold text-blue-900">
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Visual Feeds Instagram</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-500"></span> Identitas Brand &amp; Logo</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Tips Poster</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-500"></span> Infografis Edukatif</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Brand Kit</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-500"></span> UMKM &amp; Konsistensi</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Visual Feeds Instagram</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-500"></span> Identitas Brand &amp; Logo</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Tips Poster</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-500"></span> Infografis Edukatif</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Brand Kit</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-500"></span> UMKM &amp; Konsistensi</span>
+      </div>
+    </div>
+
+    <!-- Pencarian & filter -->
+    <section class="space-y-4">
+      <div class="relative max-w-xl mx-auto">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm" aria-hidden="true">&#128269;</span>
+        <input id="cari" type="search" placeholder="Cari artikel, misalnya: Instagram, logo, poster, infografis, brand kit..." class="w-full rounded-full border border-blue-100 bg-white pl-11 pr-5 py-3 text-sm shadow-sm focus:outline-none focus:border-blue-500">
+      </div>
+      <div id="filterBar" class="flex flex-wrap justify-center gap-2"></div>
+      <p id="hasilInfo" class="text-center text-xs font-semibold text-slate-500"></p>
+    </section>
+
+    <!-- DAFTAR ARTIKEL (dirender otomatis) -->
+    <section>
+      <div id="artikelGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="kosong" class="hidden text-center bg-white border border-blue-100 rounded-3xl p-10">
+        <div class="text-lg font-bold text-slate-900">Artikel tidak ditemukan</div>
+        <p class="text-sm text-slate-500 mt-1">Coba kata kunci lain atau pilih kategori Semua.</p>
+        <button type="button" onclick="resetFilter()" class="mt-4 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">Tampilkan semua</button>
+      </div>
+    </section>
+
+    <!-- CTA ke Layanan -->
+    <section class="fly-in bg-sky-100/80 border border-blue-200 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Siap Mulai?</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Sudah Menentukan Kebutuhan Desainmu?</h2>
+        <p class="text-sm text-slate-700 mt-1">
+          Pilih paket layanan atau langsung kirim brief pesanan lewat WhatsApp.
+        </p>
+      </div>
+      <a href="layanan.html#order" class="bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full transition">
+        Ke Halaman Layanan &rarr;
+      </a>
+    </section>
+
+  </main>
+
+  <!-- MODAL PEMBACA ARTIKEL LENGKAP -->
+  <div id="artikelModal" class="fixed inset-0 z-[65] hidden bg-slate-950/75 backdrop-blur-sm items-center justify-center p-4" onclick="tutupArtikel()">
+    <div id="modalPanel" class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-blue-100" onclick="event.stopPropagation()">
+      <!-- Bilah progres baca -->
+      <div class="sticky top-0 z-10 -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-5 h-1.5 bg-blue-50"><div id="readBar" class="h-full bg-gradient-to-r from-blue-600 to-sky-400" style="width:0%"></div></div>
+
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-blue-100">
+        <div>
+          <span id="modalTag" class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full"></span>
+          <h3 id="modalJudul" class="text-2xl font-extrabold text-slate-900 mt-2"></h3>
+        </div>
+        <button type="button" onclick="tutupArtikel()" class="w-9 h-9 rounded-full bg-blue-50 hover:bg-blue-100 text-slate-700 font-bold text-lg flex items-center justify-center shrink-0 transition">&times;</button>
+      </div>
+
+      <div id="modalGambarWrap" class="mt-5 rounded-2xl overflow-hidden border border-blue-100 bg-gradient-to-br from-blue-100 to-sky-100 aspect-[16/9]">
+        <img id="modalGambar" src="" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover">
+      </div>
+
+      <!-- Aksi artikel -->
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        <button type="button" id="modalLike" onclick="toggleSuka(modalIdx)" class="px-4 py-2 rounded-full text-xs font-bold border border-blue-100 bg-white text-slate-600 hover:bg-blue-50 transition"></button>
+        <button type="button" id="modalSave" onclick="toggleSimpan(modalIdx)" class="px-4 py-2 rounded-full text-xs font-bold border border-blue-100 bg-white text-slate-600 hover:bg-blue-50 transition"></button>
+        <button type="button" onclick="bagikanWA()" class="px-4 py-2 rounded-full text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">Bagikan via WA</button>
+      </div>
+
+      <div id="modalIsi" class="py-5 space-y-4 text-sm text-slate-700 leading-relaxed"></div>
+
+      <!-- Navigasi antar artikel -->
+      <div class="grid grid-cols-2 gap-3 pt-4 border-t border-blue-100">
+        <button type="button" onclick="geserArtikel(-1)" class="text-left bg-blue-50/70 hover:bg-blue-100 rounded-2xl px-4 py-3 transition"><div class="text-[11px] font-bold text-blue-700">&larr; Sebelumnya</div><div id="prevJudul" class="text-xs font-semibold text-slate-700 mt-0.5 line-clamp-2"></div></button>
+        <button type="button" onclick="geserArtikel(1)" class="text-right bg-blue-50/70 hover:bg-blue-100 rounded-2xl px-4 py-3 transition"><div class="text-[11px] font-bold text-blue-700">Berikutnya &rarr;</div><div id="nextJudul" class="text-xs font-semibold text-slate-700 mt-0.5 line-clamp-2"></div></button>
+      </div>
+
+      <div class="pt-4 mt-4 border-t border-blue-100 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="tutupArtikel()" class="text-xs font-bold text-slate-500 hover:text-slate-800">
+          &larr; Kembali ke Daftar Artikel
+        </button>
+        <a href="layanan.html#order" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">
+          Kirim Order Brief &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER LENGKAP BIRU NAVY -->
+  <footer class="fly-in bg-blue-950 text-blue-100 pt-14 pb-10 px-4 sm:px-6 mt-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-blue-900">
+
+        <div class="md:col-span-5">
+          <a href="index.html" class="flex items-center gap-2.5 mb-4">
+            <span class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold text-xs flex items-center justify-center">AC</span>
+            <span class="font-bold text-xl text-white tracking-tight">Amany<span class="text-sky-400">Creative</span></span>
+          </a>
+          <p class="text-sm text-blue-200/80 leading-relaxed max-w-sm mb-5">
+            Jasa desain grafis yang mengubah informasi rumit menjadi poster dan infografis yang menarik serta mudah dipahami untuk mahasiswa, akademisi, dan UMKM.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="bg-blue-900 text-blue-100 px-3 py-1.5 rounded-full">Transfer</span>
+            <span class="bg-blue-900 text-blue-100 px-3 py-1.5 rounded-full">QRIS (DP 50%)</span>
+            <span class="bg-blue-900 text-blue-100 px-3 py-1.5 rounded-full">Konsultasi WA</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Halaman</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="layanan.html" class="hover:text-white transition">Layanan &amp; Harga</a></li>
+            <li><a href="portofolio.html" class="hover:text-white transition">Portofolio</a></li>
+            <li><a href="blog.html" class="text-sky-300 font-semibold">Blog</a></li>
+            <li><a href="tentang.html" class="hover:text-white transition">Tentang Kami</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h3 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Layanan &amp; Pemesanan</h3>
+          <ul class="space-y-2 text-sm text-blue-200/80 mb-5">
+            <li>• Media Sosial &amp; Promosi</li>
+            <li>• Edukasi dan Data Visual</li>
+            <li>• Identitas Brand &amp; Kit</li>
+            <li>• Konsultasi &amp; Order via WhatsApp</li>
+          </ul>
+          <a href="layanan.html#order" class="inline-block bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-3 rounded-full transition">
+            Isi Order Brief &rarr;
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-300/70">
+        <p>&copy; 2026 Amany Creative. Etalase Portofolio &amp; Pusat Pemesanan Desain Grafis.</p>
+        <p>Ukuran Sosmed / Cetak • Revisi Minor • Pembayaran DP 50%</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="hide-toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-blue-950 text-white text-xs font-semibold px-5 py-3 rounded-full shadow-xl max-w-[90vw] text-center"></div>
+  <button id="toTop" type="button" aria-label="Kembali ke atas" class="hidden-btn fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-950/25">&uarr;</button>
+
+  <script>
+    const ARTIKEL_LIST = [
+      {
+        kat: 'Media Sosial', tag: '01 • Visual Feeds Instagram', menit: 4,
+        judul: '5 Alasan Kenapa Visual Feeds Instagram Sangat Mempengaruhi Penjualan',
+        ringkas: 'Tampilan feeds Instagram yang rapi dan seragam menentukan kesan pertama calon pembeli saat mampir ke akun usaha kamu, membangun kepercayaan, dan mendorong mereka menghubungi atau membeli produk.',
+        alt: '5 alasan visual feeds Instagram mempengaruhi penjualan',
+        gambar: 'blog img/blog 04.jpg',
+        paragraf: [
+          'Ketika calon pembeli mengunjungi akun Instagram sebuah brand, hal pertama yang mereka nilai sebelum membaca caption panjang atau mengecek harga adalah tampilan visual feeds-nya. Kesan visual yang tertata memberi sinyal bahwa usaha tersebut dikelola secara serius.',
+          '<strong>1. Membangun kepercayaan (trust) sejak detik pertama:</strong> feeds yang berantakan atau berganti-ganti gaya tanpa arah sering membuat calon pembeli ragu. Sebaliknya, desain yang bersih dan konsisten membuat brand terlihat meyakinkan.',
+          '<strong>2. Memperjelas informasi produk dan promo:</strong> visual yang terstruktur memudahkan pengunjung menangkap keunggulan produk, harga/promo, atau manfaat utama tanpa harus menebak-nebak.',
+          '<strong>3. Memperkuat identitas merek di tengah scroll cepat:</strong> pengguna media sosial menggulir layar dengan cepat. Palet warna dan tipografi yang khas membantu kontenmu lebih mudah dikenali dibanding kompetitor.',
+          '<strong>4. Meningkatkan interaksi dan waktu baca:</strong> konten visual yang menarik membuat orang berhenti menggulir, membaca informasi lebih lama, hingga menyimpan atau membagikan postingan.',
+          '<strong>5. Mendorong konversi ke DM atau WhatsApp:</strong> visual yang meyakinkan dipadukan dengan ajakan (CTA) yang jelas membuat audiens lebih siap melangkah dari sekadar melihat menjadi bertanya atau membeli.'
+        ]
+      },
+      {
+        kat: 'Brand & Logo', tag: '02 • Identitas Brand & Logo', menit: 4,
+        judul: 'Pentingnya Memiliki Identitas Brand dan Logo untuk Profesional UMKM',
+        ringkas: 'Identitas brand dan logo bukan sekadar hiasan nama usaha, melainkan pembeda utama UMKM di pasar sekaligus fondasi agar bisnis terlihat profesional dan mudah diingat pelanggan.',
+        alt: 'Pentingnya identitas brand dan logo untuk profesional UMKM',
+        gambar: 'blog img/blog 03.png',
+        paragraf: [
+          'Banyak UMKM memiliki produk yang bagus, tetapi masih kesulitan menonjol karena belum memiliki identitas visual yang jelas. Logo dan identitas brand berperan sebagai wajah usaha yang membedakan produkmu dari pesaing.',
+          '<strong>Menunjukkan keseriusan dan profesionalitas usaha:</strong> logo yang dirancang dengan proporsi dan karakter yang tepat membuat bisnis kecil pun tampak rapi, kredibel, dan siap berkembang.',
+          '<strong>Memudahkan pelanggan mengenali dan merekomendasikan:</strong> orang lebih mudah mengingat nama dan tanda visual yang khas saat merekomendasikan produk ke teman, keluarga, atau komunitas.',
+          '<strong>Menjadi pijakan untuk seluruh media promosi:</strong> mulai dari kemasan, stiker, poster promo, hingga profil media sosial akan terasa menyatu ketika bertumpu pada logo dan identitas brand yang kuat.'
+        ]
+      },
+      {
+        kat: 'Poster', tag: '03 • Tips Poster', menit: 4,
+        judul: 'Tips Membuat Poster yang Menarik dan Informatif',
+        ringkas: 'Poster yang efektif menyeimbangkan daya tarik visual dengan kejelasan pesan—memastikan judul utama menonjol, informasi penting tersusun rapi, dan pembaca tidak kewalahan oleh teks berlebih.',
+        alt: 'Tips membuat poster yang menarik dan informatif',
+        gambar: 'blog img/blog 02.png',
+        paragraf: [
+          'Poster yang bagus tidak harus penuh dengan banyak elemen. Kunci utamanya adalah membuat mata pembaca langsung menangkap inti pesan, lalu mengikuti alur informasi penting dengan nyaman.',
+          '<strong>1. Utamakan hierarki ukuran huruf:</strong> buat judul utama paling menonjol, diikuti subjudul atau informasi pendukung dengan ukuran lebih kecil. Perbedaan ukuran ini membantu pembaca tahu mana yang harus dibaca lebih dulu.',
+          '<strong>2. Ringkas teks agar tidak menumpuk:</strong> hindari memasukkan paragraf panjang ke dalam poster. Pilih poin-poin singkat, padat, dan jelas (seperti apa acaranya/produknya, kapan, di mana, dan cara menghubungi).',
+          '<strong>3. Jaga kontras dan ruang kosong (white space):</strong> pastikan warna teks kontras dengan latar belakang agar mudah dibaca, serta sisakan ruang kosong agar desain tidak terasa sesak.'
+        ]
+      },
+      {
+        kat: 'Infografis', tag: '04 • Infografis Edukatif', menit: 5,
+        judul: 'Cara Membuat Infografis Edukatif yang Menarik dan Mudah Dipahami',
+        ringkas: 'Infografis edukatif mengubah data, langkah proses, atau materi pembelajaran yang padat menjadi alur visual yang runtut sehingga pembaca lebih cepat paham dan betah menyimak sampai akhir.',
+        alt: 'Cara membuat infografis edukatif yang menarik dan mudah dipahami',
+        gambar: 'blog img/blog 01.png',
+        paragraf: [
+          'Materi edukasi, tugas kuliah, riset, atau tips praktis sering kali terasa berat jika hanya disajikan dalam bentuk teks panjang. Infografis edukatif membantu mengurai informasi tersebut menjadi potongan visual yang logis.',
+          '<strong>1. Susun alur baca yang jelas:</strong> arahkan pembaca dari atas ke bawah atau mengikuti nomor/tahapan yang berurutan agar setiap bagian saling terhubung.',
+          '<strong>2. Kelompokkan poin berdasarkan topik:</strong> pisahkan data, definisi, langkah-langkah, atau kesimpulan ke dalam blok/kartu visual yang rapi supaya tidak tercampur.',
+          '<strong>3. Gunakan ikon, bagan, dan penekanan angka secara tepat:</strong> elemen visual pendukung dipakai untuk memperjelas makna informasi, bukan sekadar memenuhi ruang kosong.'
+        ]
+      },
+      {
+        kat: 'Brand Kit', tag: '05 • Brand Kit', menit: 4,
+        judul: 'Mengenal Brand Kit: Kunci Konsistensi Visual untuk Keberhasilan Bisnis',
+        ringkas: 'Brand kit merangkum aturan dasar visual bisnis—seperti palet warna, pilihan jenis huruf, variasi logo, dan gaya elemen—agar setiap desain yang dibuat tetap konsisten di berbagai kanal.',
+        alt: 'Mengenal brand kit dan konsistensi visual bisnis',
+        gambar: 'blog img/blog 5.png',
+        paragraf: [
+          'Pernah merasa desain promosi hari ini berbeda jauh nuansanya dengan postingan minggu lalu? Di sinilah peran <strong>Brand Kit</strong> menjadi sangat penting sebagai panduan visual utama bisnis.',
+          '<strong>Apa saja isi utama brand kit:</strong> umumnya mencakup logo utama dan variasi/ikonnya, palet warna utama beserta kode warnanya, pilihan tipografi (font judul dan isi), serta panduan singkat penggunaan elemen visual.',
+          '<strong>Mengapa penting untuk keberhasilan bisnis:</strong> dengan brand kit yang jelas, proses pembuatan konten jadi lebih cepat karena tidak perlu menebak-nebak warna atau font setiap kali membuat desain, sementara citra bisnis tetap konsisten dari waktu ke waktu.'
+        ]
+      }
+    ];
+    const KATEGORI = ['Semua', 'Media Sosial', 'Brand & Logo', 'Poster', 'Infografis', 'Brand Kit'];
+
+    // ---- Penyimpanan suka & simpan (aman jika storage tidak tersedia) ----
+    let suka = {}, simpan = {};
+    try {
+      suka = JSON.parse(localStorage.getItem('ac_blog_suka') || '{}');
+      simpan = JSON.parse(localStorage.getItem('ac_blog_simpan') || '{}');
+    } catch (e) {}
+    function simpanData() {
+      try {
+        localStorage.setItem('ac_blog_suka', JSON.stringify(suka));
+        localStorage.setItem('ac_blog_simpan', JSON.stringify(simpan));
+      } catch (e) {}
+    }
+
+    // ---- Util ----
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hide-toast');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hide-toast'), 2200);
+    }
+
+    // ---- Filter & pencarian ----
+    let katAktif = 'Semua';
+    function jumlahSimpan() { return Object.keys(simpan).filter((k) => simpan[k]).length; }
+
+    function renderFilter() {
+      const bar = document.getElementById('filterBar');
+      const pill = (label, aktif, onclick) =>
+        `<button type="button" onclick="${onclick}" class="px-4 py-1.5 rounded-full text-xs font-bold transition ${aktif ? 'bg-blue-700 text-white' : 'bg-white text-slate-600 border border-blue-100 hover:bg-blue-50'}">${label}</button>`;
+      bar.innerHTML = KATEGORI.map((k) => pill(k, katAktif === k, `setKategori('${k}')`)).join('') +
+        pill('&#9733; Tersimpan (' + jumlahSimpan() + ')', katAktif === 'Tersimpan', "setKategori('Tersimpan')");
+    }
+
+    function setKategori(k) { katAktif = k; renderFilter(); renderArtikel(); }
+    function resetFilter() { document.getElementById('cari').value = ''; setKategori('Semua'); }
+
+    function renderArtikel() {
+      const q = document.getElementById('cari').value.trim().toLowerCase();
+      const grid = document.getElementById('artikelGrid');
+      const hasil = ARTIKEL_LIST.map((a, i) => ({ a, i })).filter(({ a, i }) => {
+        const cocokKat = katAktif === 'Semua' || (katAktif === 'Tersimpan' ? simpan[i] : a.kat === katAktif);
+        const cocokCari = !q || (a.judul + ' ' + a.ringkas + ' ' + a.tag).toLowerCase().includes(q);
+        return cocokKat && cocokCari;
+      });
+
+      grid.innerHTML = hasil.map(({ a, i }, n) => `
+        <article onclick="bukaArtikel(${i})" style="animation-delay:${n * 70}ms" class="card-in blue-card group cursor-pointer bg-white border border-blue-100 rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="aspect-[16/9] w-full bg-gradient-to-br from-blue-100 to-sky-100 overflow-hidden border-b border-blue-100">
+              <img src="${esc(encodeURI(a.gambar))}" alt="${esc(a.alt)}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">${esc(a.tag)}</span>
+                <span class="text-xs text-slate-400">${a.menit} menit baca</span>
+              </div>
+              <h2 class="font-bold text-xl text-slate-900 mb-3">${esc(a.judul)}</h2>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">${esc(a.ringkas)}</p>
+            </div>
+          </div>
+          <div class="px-6 sm:px-7 pb-6 flex items-center justify-between">
+            <span class="text-xs font-bold text-blue-700">Baca Artikel Lengkap &rarr;</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="event.stopPropagation(); toggleSuka(${i})" aria-label="Suka" class="w-9 h-9 rounded-full border text-base transition ${suka[i] ? 'bg-rose-50 border-rose-200 text-rose-500' : 'bg-white border-blue-100 text-slate-400 hover:bg-blue-50'}">${suka[i] ? '&#9829;' : '&#9825;'}</button>
+              <button type="button" onclick="event.stopPropagation(); toggleSimpan(${i})" aria-label="Simpan" class="w-9 h-9 rounded-full border text-base transition ${simpan[i] ? 'bg-amber-50 border-amber-200 text-amber-500' : 'bg-white border-blue-100 text-slate-400 hover:bg-blue-50'}">${simpan[i] ? '&#9733;' : '&#9734;'}</button>
+            </div>
+          </div>
+        </article>`).join('');
+
+      document.getElementById('kosong').classList.toggle('hidden', hasil.length > 0);
+      document.getElementById('hasilInfo').textContent = 'Menampilkan ' + hasil.length + ' dari ' + ARTIKEL_LIST.length + ' artikel';
+    }
+
+    function toggleSuka(i) {
+      suka[i] = !suka[i];
+      simpanData();
+      renderArtikel();
+      if (!document.getElementById('artikelModal').classList.contains('hidden')) renderAksiModal();
+      showToast(suka[i] ? 'Kamu menyukai artikel ini' : 'Suka dibatalkan');
+    }
+    function toggleSimpan(i) {
+      simpan[i] = !simpan[i];
+      simpanData();
+      renderFilter();
+      renderArtikel();
+      if (!document.getElementById('artikelModal').classList.contains('hidden')) renderAksiModal();
+      showToast(simpan[i] ? 'Artikel disimpan' : 'Artikel dihapus dari simpanan');
+    }
+
+    // ---- Modal pembaca ----
+    let modalIdx = 0;
+    function renderAksiModal() {
+      const l = document.getElementById('modalLike');
+      const s = document.getElementById('modalSave');
+      const base = 'px-4 py-2 rounded-full text-xs font-bold border transition ';
+      l.className = base + (suka[modalIdx] ? 'bg-rose-50 border-rose-200 text-rose-600' : 'bg-white border-blue-100 text-slate-600 hover:bg-blue-50');
+      l.innerHTML = suka[modalIdx] ? '&#9829; Disukai' : '&#9825; Suka';
+      s.className = base + (simpan[modalIdx] ? 'bg-amber-50 border-amber-200 text-amber-700' : 'bg-white border-blue-100 text-slate-600 hover:bg-blue-50');
+      s.innerHTML = simpan[modalIdx] ? '&#9733; Tersimpan' : '&#9734; Simpan';
+    }
+
+    function bukaArtikel(index) {
+      const item = ARTIKEL_LIST[index];
+      if (!item) return;
+      modalIdx = index;
+
+      document.getElementById('modalTag').textContent = item.tag + ' • ' + item.menit + ' menit baca';
+      document.getElementById('modalJudul').textContent = item.judul;
+
+      const imgEl = document.getElementById('modalGambar');
+      imgEl.style.display = '';
+      imgEl.src = encodeURI(item.gambar);
+      imgEl.alt = item.judul;
+
+      document.getElementById('modalIsi').innerHTML = item.paragraf.map((p) => `<p>${p}</p>`).join('');
+      document.getElementById('prevJudul').textContent = ARTIKEL_LIST[(index - 1 + ARTIKEL_LIST.length) % ARTIKEL_LIST.length].judul;
+      document.getElementById('nextJudul').textContent = ARTIKEL_LIST[(index + 1) % ARTIKEL_LIST.length].judul;
+      renderAksiModal();
+
+      const modal = document.getElementById('artikelModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      const panel = document.getElementById('modalPanel');
+      panel.scrollTop = 0;
+      document.getElementById('readBar').style.width = '0%';
+    }
+
+    function tutupArtikel() {
+      const modal = document.getElementById('artikelModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function geserArtikel(step) {
+      bukaArtikel((modalIdx + step + ARTIKEL_LIST.length) % ARTIKEL_LIST.length);
+    }
+
+    function bagikanWA() {
+      const a = ARTIKEL_LIST[modalIdx];
+      const teks = `Baca artikel "${a.judul}" dari Amany Creative: ${window.location.href.split('#')[0]}`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank');
+    }
+
+    document.getElementById('modalPanel').addEventListener('scroll', function () {
+      const max = this.scrollHeight - this.clientHeight;
+      document.getElementById('readBar').style.width = (max > 0 ? (this.scrollTop / max) * 100 : 100) + '%';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const terbuka = !document.getElementById('artikelModal').classList.contains('hidden');
+      if (!terbuka) return;
+      if (e.key === 'Escape') tutupArtikel();
+      if (e.key === 'ArrowLeft') geserArtikel(-1);
+      if (e.key === 'ArrowRight') geserArtikel(1);
+    });
+
+    document.getElementById('cari').addEventListener('input', renderArtikel);
+
+    renderFilter();
+    renderArtikel();
+
+    // ---- Efek fly-in, angka berjalan, progress scroll ----
+    const flyElements = document.querySelectorAll('.fly-in');
+    if ('IntersectionObserver' in window) {
+      flyElements.forEach((el) => el.classList.add('will-fly'));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+      flyElements.forEach((el) => observer.observe(el));
+    }
+
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = +el.dataset.count;
+      const t0 = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / 1000);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+
+    const scrollBar = document.getElementById('scrollBar');
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      toTop.classList.toggle('hidden-btn', window.scrollY < 400);
+    }, { passive: true });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>

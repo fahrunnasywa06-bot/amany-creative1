@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Kami — Amany Creative</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F4F8FC;
+      background-image: radial-gradient(#BFDBFE 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .fly-in { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fly-in.will-fly { opacity: 0; transform: translateY(24px); }
+    .fly-in.is-visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+
+    .blue-card { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease; }
+    .blue-card:hover { transform: translateY(-5px); box-shadow: 0 20px 38px -16px rgba(29, 78, 216, 0.16); }
+
+    /* Animasi melayang */
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .float-a { animation: floatY 5s ease-in-out infinite; }
+    .float-b { animation: floatY 6.5s ease-in-out infinite 1s; }
+    .float-c { animation: floatY 7s ease-in-out infinite 2s; }
+    @keyframes swapIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .swap-in { animation: swapIn 0.35s ease; }
+
+    /* Kartu balik */
+    .flip { perspective: 900px; }
+    .flip-inner { position: relative; height: 11rem; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip.flipped .flip-inner { transform: rotateY(180deg); }
+    @media (hover: hover) { .flip:hover .flip-inner { transform: rotateY(180deg); } }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.5rem; }
+    .flip-back { transform: rotateY(180deg); }
+
+    details.faq > summary { cursor: pointer; list-style: none; }
+    details.faq > summary::-webkit-details-marker { display: none; }
+    details.faq[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.25s ease; }
+    #toTop { transition: opacity 0.3s ease, transform 0.3s ease; }
+    #toTop.hidden-btn { opacity: 0; transform: translateY(16px); pointer-events: none; }
+    #scrollBar { transform-origin: left; transform: scaleX(0); }
+  </style>
+</head>
+<body class="text-slate-900 antialiased relative overflow-x-hidden">
+
+  <!-- Progress bar scroll -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-[60]"><div id="scrollBar" class="h-full bg-gradient-to-r from-blue-600 to-sky-400"></div></div>
+
+  <!-- Aksen Cahaya Biru Lembut -->
+  <div class="pointer-events-none fixed -top-32 -left-32 w-96 h-96 bg-blue-300/35 rounded-full blur-3xl -z-10"></div>
+  <div class="pointer-events-none fixed top-1/2 -right-32 w-96 h-96 bg-sky-200/45 rounded-full blur-3xl -z-10"></div>
+
+  <!-- FLOATING PILL NAVBAR (5 HALAMAN) -->
+  <div class="sticky top-4 z-50 px-4">
+    <header class="max-w-5xl mx-auto bg-white/85 backdrop-blur-xl border border-blue-100 shadow-lg shadow-blue-950/5 rounded-full px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center">AC</span>
+        <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900">Amany<span class="text-blue-600">Creative</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="index.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Home</a>
+        <a href="layanan.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Layanan</a>
+        <a href="portofolio.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Portofolio</a>
+        <a href="blog.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Blog</a>
+        <a href="tentang.html" class="px-4 py-1.5 rounded-full bg-blue-700 text-white font-semibold">Tentang Kami</a>
+      </nav>
+
+      <a href="layanan.html#order" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition flex items-center gap-1.5">
+        <span>Order Brief</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </header>
+
+    <nav class="md:hidden max-w-lg mx-auto mt-2 bg-white/95 backdrop-blur-md border border-blue-100 rounded-full p-1 flex justify-between text-[11px] font-semibold shadow-sm overflow-x-auto">
+      <a href="index.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Home</a>
+      <a href="layanan.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Layanan</a>
+      <a href="portofolio.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Portofolio</a>
+      <a href="blog.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Blog</a>
+      <a href="tentang.html" class="flex-1 text-center py-1.5 px-2 rounded-full bg-blue-700 text-white">Tentang</a>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 space-y-16">
+
+    <!-- Hero Tentang Kami -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 bg-white border border-blue-100 rounded-3xl p-7 sm:p-10 flex flex-col justify-between shadow-sm">
+        <div>
+          <div class="fly-in inline-flex items-center gap-2 bg-blue-50 border border-blue-200/80 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-800 mb-5">
+            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+            <span>Tentang Amany Creative</span>
+          </div>
+
+          <h1 class="fly-in delay-1 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-4">
+            Informasi Rumit Jadi Visual yang <span class="text-blue-600">Jelas</span>
+          </h1>
+
+          <p class="fly-in delay-2 text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+            Poster &amp; infografis terjangkau untuk <strong>mahasiswa</strong>, <strong>akademisi</strong>, dan <strong>UMKM</strong>.
+          </p>
+
+          <!-- Angka berjalan -->
+          <div class="fly-in grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-blue-50/70 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-700">Rp<span data-count="15">0</span>rb</div>
+              <div class="text-[11px] text-slate-500 font-semibold">Harga mulai</div>
+            </div>
+            <div class="bg-blue-50/70 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-700"><span data-count="50">0</span>%</div>
+              <div class="text-[11px] text-slate-500 font-semibold">DP di awal</div>
+            </div>
+            <div class="bg-blue-50/70 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-700"><span data-count="14">0</span></div>
+              <div class="text-[11px] text-slate-500 font-semibold">Karya</div>
+            </div>
+            <div class="bg-blue-50/70 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-700"><span data-count="2">0</span>x</div>
+              <div class="text-[11px] text-slate-500 font-semibold">Revisi minor</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-blue-100 flex flex-wrap items-center gap-3">
+          <a href="layanan.html" class="bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition">
+            Lihat Layanan &amp; Harga &rarr;
+          </a>
+          <a href="portofolio.html" class="bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition">
+            Jelajahi Portofolio
+          </a>
+        </div>
+      </div>
+
+      <!-- Panel interaktif: Cocok untuk siapa -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-blue-900 via-blue-800 to-sky-900 text-white rounded-3xl p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+        <div class="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-sky-400/20 blur-2xl"></div>
+        <!-- Kartu mini melayang -->
+        <div class="float-a pointer-events-none absolute top-5 right-5 w-14 h-16 rounded-xl bg-white/10 border border-white/20 p-2 hidden sm:block">
+          <div class="h-6 rounded-md bg-sky-300/40 mb-1.5"></div><div class="h-1.5 rounded bg-white/40 mb-1"></div><div class="h-1.5 w-2/3 rounded bg-white/30"></div>
+        </div>
+        <div class="float-b pointer-events-none absolute bottom-24 right-8 w-16 h-12 rounded-xl bg-white/10 border border-white/20 p-2 items-end gap-1 hidden sm:flex">
+          <div class="w-2 h-3 bg-sky-300/60 rounded-t"></div><div class="w-2 h-6 bg-sky-300/80 rounded-t"></div><div class="w-2 h-4 bg-white/70 rounded-t"></div>
+        </div>
+
+        <div class="z-10 space-y-5">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 text-sky-200 px-3 py-1 rounded-full">Cocok untuk siapa?</span>
+          <div class="flex gap-2" id="segTabs">
+            <button type="button" data-seg="mahasiswa" onclick="pilihSegmen('mahasiswa')" class="seg-btn px-4 py-2 rounded-full text-xs font-bold transition">Mahasiswa</button>
+            <button type="button" data-seg="akademisi" onclick="pilihSegmen('akademisi')" class="seg-btn px-4 py-2 rounded-full text-xs font-bold transition">Akademisi</button>
+            <button type="button" data-seg="umkm" onclick="pilihSegmen('umkm')" class="seg-btn px-4 py-2 rounded-full text-xs font-bold transition">UMKM</button>
+          </div>
+          <div id="segBox" class="swap-in min-h-[7.5rem]">
+            <h2 id="segJudul" class="text-2xl font-extrabold leading-tight"></h2>
+            <p id="segDesc" class="text-sm text-blue-100 mt-2"></p>
+            <span id="segHarga" class="inline-block mt-3 bg-sky-400 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-full"></span>
+          </div>
+        </div>
+        <a id="segLink" href="layanan.html" class="z-10 mt-8 pt-5 border-t border-white/15 text-xs font-bold text-sky-200 hover:text-white transition">Lihat paket yang cocok &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Prinsip Kami: kartu balik -->
+    <section class="space-y-6">
+      <div class="fly-in">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Prinsip Kami</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">3 Hal yang Kami Pegang</h2>
+        <p class="text-xs text-slate-500 mt-1">Arahkan kursor atau ketuk kartu untuk melihat detail.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="fly-in flip cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face bg-white border border-blue-100 p-6 flex flex-col justify-between shadow-sm">
+              <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 font-extrabold text-sm flex items-center justify-center">01</div>
+              <h3 class="font-bold text-lg text-slate-900">Hierarki yang Jelas</h3>
+            </div>
+            <div class="flip-face flip-back bg-blue-700 text-white p-6 flex items-center">
+              <p class="text-sm leading-relaxed">Judul, poin utama, dan detail disusun berjenjang agar inti pesan langsung tertangkap.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fly-in delay-1 flip cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face bg-white border border-blue-100 p-6 flex flex-col justify-between shadow-sm">
+              <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 font-extrabold text-sm flex items-center justify-center">02</div>
+              <h3 class="font-bold text-lg text-slate-900">Estetika Bersih</h3>
+            </div>
+            <div class="flip-face flip-back bg-blue-700 text-white p-6 flex items-center">
+              <p class="text-sm leading-relaxed">Komposisi rapi dan mudah dibaca, baik di layar sosmed maupun hasil cetak.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fly-in delay-2 flip cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face bg-white border border-blue-100 p-6 flex flex-col justify-between shadow-sm">
+              <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 font-extrabold text-sm flex items-center justify-center">03</div>
+              <h3 class="font-bold text-lg text-slate-900">Komunikasi Praktis</h3>
+            </div>
+            <div class="flip-face flip-back bg-blue-700 text-white p-6 flex items-center">
+              <p class="text-sm leading-relaxed">Brief, DP 50%, dan revisi minor semuanya lewat WhatsApp dengan alur lugas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alur Kerja 4 Langkah (stepper interaktif) -->
+    <section class="fly-in bg-white border border-blue-100 rounded-3xl p-6 sm:p-9 space-y-6 shadow-sm">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Cara Kerja</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Dari Brief Sampai Desain Jadi</h2>
+      </div>
+
+      <div class="h-1.5 rounded-full bg-blue-50 overflow-hidden"><div id="alurBar" class="h-full rounded-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-500" style="width:25%"></div></div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="alurBtns">
+        <button type="button" onclick="pilihLangkah(0, true)" class="alur-btn rounded-2xl p-4 text-left border transition"><div class="text-[11px] font-extrabold uppercase">Langkah 01</div><div class="font-bold text-sm mt-0.5">Brief WA</div></button>
+        <button type="button" onclick="pilihLangkah(1, true)" class="alur-btn rounded-2xl p-4 text-left border transition"><div class="text-[11px] font-extrabold uppercase">Langkah 02</div><div class="font-bold text-sm mt-0.5">DP 50%</div></button>
+        <button type="button" onclick="pilihLangkah(2, true)" class="alur-btn rounded-2xl p-4 text-left border transition"><div class="text-[11px] font-extrabold uppercase">Langkah 03</div><div class="font-bold text-sm mt-0.5">Proses Desain</div></button>
+        <button type="button" onclick="pilihLangkah(3, true)" class="alur-btn rounded-2xl p-4 text-left border transition"><div class="text-[11px] font-extrabold uppercase">Langkah 04</div><div class="font-bold text-sm mt-0.5">Revisi &amp; Final</div></button>
+      </div>
+
+      <p id="alurDesc" class="swap-in text-sm sm:text-base text-slate-700 bg-blue-50/70 rounded-2xl px-5 py-4"></p>
+    </section>
+
+    <!-- FAQ Lengkap -->
+    <section class="fly-in bg-sky-100/80 border border-blue-200 rounded-3xl p-6 sm:p-9 space-y-5">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Pertanyaan Umum</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Sering Ditanyakan</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+        <details class="faq bg-white rounded-2xl px-5 py-4 border border-blue-100">
+          <summary class="flex items-center justify-between gap-3 text-sm font-bold text-slate-900">Cara mulai memesan? <span class="faq-icon text-xl text-blue-600">+</span></summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">Pilih paket di halaman Layanan, lalu isi form Order Brief. Pesanan langsung terkirim ke WhatsApp.</p>
+        </details>
+        <details class="faq bg-white rounded-2xl px-5 py-4 border border-blue-100">
+          <summary class="flex items-center justify-between gap-3 text-sm font-bold text-slate-900">Pembayaran &amp; revisi? <span class="faq-icon text-xl text-blue-600">+</span></summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">DP 50% di awal lewat Transfer atau QRIS. Setiap paket sudah termasuk revisi minor.</p>
+        </details>
+        <details class="faq bg-white rounded-2xl px-5 py-4 border border-blue-100">
+          <summary class="flex items-center justify-between gap-3 text-sm font-bold text-slate-900">Boleh konsultasi dulu? <span class="faq-icon text-xl text-blue-600">+</span></summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">Boleh. Kirim ringkasan materi lewat WhatsApp, nanti dicarikan paket yang pas.</p>
+        </details>
+        <details class="faq bg-white rounded-2xl px-5 py-4 border border-blue-100">
+          <summary class="flex items-center justify-between gap-3 text-sm font-bold text-slate-900">Ukuran sosmed &amp; cetak? <span class="faq-icon text-xl text-blue-600">+</span></summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">Bisa. Sebutkan ukuran yang dibutuhkan sejak di brief.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Ajakan akhir -->
+    <section class="fly-in rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 text-white px-7 py-10 sm:py-12 text-center relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-20 -left-16 w-64 h-64 rounded-full bg-sky-400/20 blur-3xl"></div>
+      <h2 class="relative text-2xl sm:text-3xl font-extrabold">Siap Rapikan Desainmu?</h2>
+      <p class="relative text-sm text-blue-100 mt-2 mb-6">Mulai dari Rp15.000, DP 50%.</p>
+      <div class="relative flex flex-wrap justify-center gap-3">
+        <a href="layanan.html#order" class="bg-white hover:bg-sky-50 text-blue-950 text-xs sm:text-sm font-bold px-7 py-3 rounded-full transition">Isi Order Brief &rarr;</a>
+        <a href="https://wa.me/6285647389408" target="_blank" rel="noopener noreferrer" class="bg-blue-600/80 hover:bg-blue-600 border border-sky-300/30 text-white text-xs sm:text-sm font-bold px-7 py-3 rounded-full transition">Chat WhatsApp</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER LENGKAP BIRU NAVY -->
+  <footer class="fly-in bg-blue-950 text-blue-100 pt-14 pb-10 px-4 sm:px-6 mt-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-blue-900">
+
+        <div class="md:col-span-5">
+          <a href="index.html" class="flex items-center gap-2.5 mb-4">
+            <span class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold text-xs flex items-center justify-center">AC</span>
+            <span class="font-bold text-xl text-white tracking-tight">Amany<span class="text-sky-400">Creative</span></span>
+          </a>
+          <p class="text-sm text-blue-200/80 leading-relaxed max-w-sm mb-5">
+            Jasa desain grafis yang mengubah informasi rumit menjadi poster dan infografis yang menarik serta mudah dipahami untuk mahasiswa, akademisi, dan UMKM.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="bg-blue-900 text-blue-100 px-3 py-1.5 rounded-full">Transfer</span>
+            <span class="bg-blue-900 text-blue-100 px-3 py-1.5 rounded-full">QRIS (DP 50%)</span>
+            <span class="bg-blue-900 text-blue-100 px-3 py-1.5 rounded-full">Konsultasi WA</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Halaman</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="layanan.html" class="hover:text-white transition">Layanan &amp; Harga</a></li>
+            <li><a href="portofolio.html" class="hover:text-white transition">Portofolio</a></li>
+            <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
+            <li><a href="tentang.html" class="text-sky-300 font-semibold">Tentang Kami</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h3 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Paket &amp; Pemesanan</h3>
+          <ul class="space-y-2 text-sm text-blue-200/80 mb-5">
+            <li>• Poster Tugas / Standar (Rp15rb–25rb)</li>
+            <li>• Poster Event / Komersial (Rp25rb–35rb)</li>
+            <li>• Infografis Sederhana &amp; Kompleks (Rp25rb–55rb)</li>
+            <li>• Paket Bundling 3 Desain (Rp50rb–75rb)</li>
+          </ul>
+          <a href="layanan.html#order" class="inline-block bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-3 rounded-full transition">
+            Isi Order Brief &rarr;
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-300/70">
+        <p>&copy; 2026 Amany Creative. Etalase Portofolio &amp; Pusat Pemesanan Desain Grafis.</p>
+        <p>Ukuran Sosmed / Cetak • Revisi Minor • Pembayaran DP 50%</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="toTop" type="button" aria-label="Kembali ke atas" class="hidden-btn fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-950/25">&uarr;</button>
+
+  <script>
+    // 1. Segmen: Mahasiswa / Akademisi / UMKM
+    const segData = {
+      mahasiswa: { judul: 'Tugas, Presentasi & Event Kampus', desc: 'Poster tugas dan publikasi acara kampus yang rapi.', harga: 'Mulai Rp15rb' },
+      akademisi: { judul: 'Infografis Riset & Edukasi', desc: 'Data dan alur penelitian jadi visual yang mudah dipahami.', harga: 'Rp25rb – Rp55rb' },
+      umkm: { judul: 'Promosi & Bundling 3 Desain', desc: 'Poster promo dan seri konten dengan gaya yang seragam.', harga: 'Rp50rb – Rp75rb' }
+    };
+    function pilihSegmen(key) {
+      const d = segData[key];
+      const box = document.getElementById('segBox');
+      document.getElementById('segJudul').textContent = d.judul;
+      document.getElementById('segDesc').textContent = d.desc;
+      document.getElementById('segHarga').textContent = d.harga;
+      box.classList.remove('swap-in'); void box.offsetWidth; box.classList.add('swap-in');
+      document.querySelectorAll('.seg-btn').forEach((b) => {
+        b.className = 'seg-btn px-4 py-2 rounded-full text-xs font-bold transition ' +
+          (b.dataset.seg === key ? 'bg-white text-blue-900' : 'bg-white/10 text-blue-100 hover:bg-white/20');
+      });
+    }
+    pilihSegmen('mahasiswa');
+
+    // 2. Alur kerja interaktif (bisa diklik, otomatis berganti sampai diklik)
+    const alurData = [
+      'Kirim materi, ukuran, dan paket lewat form Order Brief atau WhatsApp.',
+      'Bayar DP 50% lewat Transfer atau QRIS agar desain mulai dikerjakan.',
+      'Materi disusun menjadi poster atau infografis yang jelas dan rapi.',
+      'Ajukan revisi minor, lalu terima file final yang siap dipakai.'
+    ];
+    let alurIdx = 0;
+    let alurTimer;
+    function pilihLangkah(i, manual) {
+      alurIdx = i;
+      if (manual) clearInterval(alurTimer);
+      const p = document.getElementById('alurDesc');
+      p.textContent = alurData[i];
+      p.classList.remove('swap-in'); void p.offsetWidth; p.classList.add('swap-in');
+      document.getElementById('alurBar').style.width = ((i + 1) / alurData.length * 100) + '%';
+      document.querySelectorAll('.alur-btn').forEach((b, k) => {
+        b.className = 'alur-btn rounded-2xl p-4 text-left border transition ' +
+          (k === i ? 'bg-blue-700 text-white border-blue-700' : 'bg-blue-50/50 text-slate-800 border-blue-100 hover:bg-blue-100');
+      });
+    }
+    pilihLangkah(0);
+    alurTimer = setInterval(() => pilihLangkah((alurIdx + 1) % alurData.length), 3500);
+
+    // 3. Efek fly-in
+    const flyElements = document.querySelectorAll('.fly-in');
+    if ('IntersectionObserver' in window) {
+      flyElements.forEach((el) => el.classList.add('will-fly'));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+      flyElements.forEach((el) => observer.observe(el));
+    }
+
+    // 4. Angka berjalan
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = +el.dataset.count;
+      const t0 = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / 1200);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+
+    // 5. Progress bar scroll & tombol ke atas
+    const scrollBar = document.getElementById('scrollBar');
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      toTop.classList.toggle('hidden-btn', window.scrollY < 400);
+    }, { passive: true });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+
+</body>
+</html>
