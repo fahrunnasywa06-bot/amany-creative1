@@ -259,6 +259,74 @@
       </div>
     </section>
 
+    <!-- Formulir Khusus Kontak & Komplain -->
+    <section id="kontak" class="fly-in bg-white border border-blue-100 rounded-3xl p-6 sm:p-9 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-3.5 py-1 rounded-full">Kontak &amp; Komplain</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">Sampaikan Pesan, Pertanyaan, atau Komplain</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Lengkapi identitas pengguna, email, nomor kontak, tanggal, serta isian komplain atau pesan. Setelah diisi, klik Kirim WA untuk mengirim ringkasan ke WhatsApp Amany Creative.
+          </p>
+          <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-4 space-y-2 text-xs text-slate-700">
+            <div class="font-bold text-blue-900">Saluran Resmi Amany Creative</div>
+            <div>WhatsApp Tujuan: <span class="font-semibold">6285647389408</span></div>
+            <div>Pembayaran: <span class="font-semibold">Transfer &amp; QRIS (DP 50%)</span></div>
+            <div>Layanan: <span class="font-semibold">Poster, Infografis &amp; Bundling</span></div>
+          </div>
+        </div>
+
+        <form id="formKontak" class="lg:col-span-7 space-y-4" onsubmit="kirimKontakWA(event)">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="kontakNama" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap</label>
+              <input id="kontakNama" type="text" required placeholder="Nama lengkap Anda" class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label for="kontakEmail" class="block text-xs font-bold text-slate-700 mb-1.5">Email Pengguna</label>
+              <input id="kontakEmail" type="email" required placeholder="nama@email.com" class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="kontakWa" class="block text-xs font-bold text-slate-700 mb-1.5">Nomor Kontak / WhatsApp</label>
+              <input id="kontakWa" type="tel" required placeholder="Contoh: 081234567890" class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label for="kontakTanggal" class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal</label>
+              <input id="kontakTanggal" type="date" required class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+
+          <div>
+            <label for="kontakJenis" class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Keperluan</label>
+            <select id="kontakJenis" class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
+              <option value="Komplain / Kendala Pesanan">Komplain / Kendala Pesanan</option>
+              <option value="Pertanyaan & Konsultasi">Pertanyaan &amp; Konsultasi</option>
+              <option value="Revisi / Konfirmasi File">Revisi / Konfirmasi File</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="kontakKomplain" class="block text-xs font-bold text-slate-700 mb-1.5">Isian Komplain / Pesan</label>
+            <textarea id="kontakKomplain" rows="4" required placeholder="Tuliskan detail komplain, kendala, atau pesan Anda secara jelas..." class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a id="linkKirimWA" href="https://wa.me/6285647389408" target="_blank" rel="noopener noreferrer" onclick="siapkanLinkWA(event)" class="bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition inline-flex items-center gap-1.5">
+              <span>Kirim WA</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <button type="button" onclick="salinPesanKontak()" class="bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs sm:text-sm font-bold px-5 py-3 rounded-full transition">
+              Salin Teks
+            </button>
+          </div>
+          <p id="statusKontak" class="text-xs font-semibold text-blue-700 min-h-[1.25rem]"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- Ajakan akhir -->
     <section class="fly-in rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 text-white px-7 py-10 sm:py-12 text-center relative overflow-hidden">
       <div class="pointer-events-none absolute -top-20 -left-16 w-64 h-64 rounded-full bg-sky-400/20 blur-3xl"></div>
@@ -372,7 +440,67 @@
     pilihLangkah(0);
     alurTimer = setInterval(() => pilihLangkah((alurIdx + 1) % alurData.length), 3500);
 
-    // 3. Efek fly-in
+    // 3. Formulir kontak & komplain ke WhatsApp
+    const inputTgl = document.getElementById('kontakTanggal');
+    if (inputTgl && !inputTgl.value) {
+      inputTgl.value = new Date().toISOString().split('T')[0];
+    }
+
+    function susunPesanKontak() {
+      const nama = document.getElementById('kontakNama').value.trim() || '-';
+      const email = document.getElementById('kontakEmail').value.trim() || '-';
+      const kontak = document.getElementById('kontakWa').value.trim() || '-';
+      const tanggal = document.getElementById('kontakTanggal').value || '-';
+      const jenis = document.getElementById('kontakJenis').value;
+      const komplain = document.getElementById('kontakKomplain').value.trim() || '-';
+
+      return [
+        `Halo Amany Creative, berikut form *${jenis}*:`,
+        `Tanggal: ${tanggal}`,
+        `Nama: ${nama}`,
+        `Email: ${email}`,
+        `Kontak/WA: ${kontak}`,
+        `Isi Komplain/Pesan: ${komplain}`
+      ].join('\n');
+    }
+
+    function perbaruiHrefWA() {
+      const linkWA = document.getElementById('linkKirimWA');
+      if (!linkWA) return 'https://wa.me/6285647389408';
+      const url = 'https://wa.me/6285647389408?text=' + encodeURIComponent(susunPesanKontak());
+      linkWA.href = url;
+      return url;
+    }
+
+    function siapkanLinkWA(e) {
+      const form = document.getElementById('formKontak');
+      if (form && !form.checkValidity()) {
+        e.preventDefault();
+        form.reportValidity();
+        return;
+      }
+      perbaruiHrefWA();
+      document.getElementById('statusKontak').textContent = 'Membuka WhatsApp (6285647389408) dengan isi form...';
+    }
+
+    function kirimKontakWA(e) {
+      e.preventDefault();
+      const url = perbaruiHrefWA();
+      document.getElementById('statusKontak').textContent = 'Pesan siap dikirim ke WhatsApp (6285647389408).';
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function salinPesanKontak() {
+      const teks = susunPesanKontak();
+      perbaruiHrefWA();
+      navigator.clipboard?.writeText(teks).then(() => {
+        document.getElementById('statusKontak').textContent = 'Ringkasan pesan berhasil disalin.';
+      }).catch(() => {
+        document.getElementById('statusKontak').textContent = 'Silakan salin teks dari formulir secara manual.';
+      });
+    }
+
+    // 4. Efek fly-in
     const flyElements = document.querySelectorAll('.fly-in');
     if ('IntersectionObserver' in window) {
       flyElements.forEach((el) => el.classList.add('will-fly'));
@@ -387,7 +515,7 @@
       flyElements.forEach((el) => observer.observe(el));
     }
 
-    // 4. Angka berjalan
+    // 5. Angka berjalan
     document.querySelectorAll('[data-count]').forEach((el) => {
       const target = +el.dataset.count;
       const t0 = performance.now();
@@ -399,7 +527,7 @@
       requestAnimationFrame(tick);
     });
 
-    // 5. Progress bar scroll & tombol ke atas
+    // 6. Progress bar scroll & tombol ke atas
     const scrollBar = document.getElementById('scrollBar');
     const toTop = document.getElementById('toTop');
     window.addEventListener('scroll', () => {
