@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portofolio — Amany Creative</title>
+  <title>Tentang Kami — Amany Creative</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -17,27 +17,34 @@
     .fly-in.will-fly { opacity: 0; transform: translateY(24px); }
     .fly-in.is-visible { opacity: 1; transform: translateY(0); }
     .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
 
     .blue-card { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease; }
     .blue-card:hover { transform: translateY(-5px); box-shadow: 0 20px 38px -16px rgba(29, 78, 216, 0.16); }
 
-    @keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
-    .card-in { animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    @keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
-    .marquee-track { display: flex; width: max-content; animation: marqueeScroll 40s linear infinite; }
-    .marquee-track:hover { animation-play-state: paused; }
-    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }
-    .pop { animation: pop 0.3s ease; }
+    /* Animasi melayang */
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .float-a { animation: floatY 5s ease-in-out infinite; }
+    .float-b { animation: floatY 6.5s ease-in-out infinite 1s; }
+    .float-c { animation: floatY 7s ease-in-out infinite 2s; }
+    @keyframes swapIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .swap-in { animation: swapIn 0.35s ease; }
 
-    .tilt-wrap { transition: transform 0.15s ease-out; will-change: transform; }
-    .zoom-img { transition: transform 0.35s ease; }
-    #toast { transition: opacity 0.3s ease, transform 0.3s ease; }
-    #toast.hide-toast { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
+    /* Kartu balik */
+    .flip { perspective: 900px; }
+    .flip-inner { position: relative; height: 11rem; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip.flipped .flip-inner { transform: rotateY(180deg); }
+    @media (hover: hover) { .flip:hover .flip-inner { transform: rotateY(180deg); } }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.5rem; }
+    .flip-back { transform: rotateY(180deg); }
+
+    details.faq > summary { cursor: pointer; list-style: none; }
+    details.faq > summary::-webkit-details-marker { display: none; }
+    details.faq[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.25s ease; }
     #toTop { transition: opacity 0.3s ease, transform 0.3s ease; }
     #toTop.hidden-btn { opacity: 0; transform: translateY(16px); pointer-events: none; }
     #scrollBar { transform-origin: left; transform: scaleX(0); }
-    #thumbs::-webkit-scrollbar { height: 4px; }
-    #thumbs::-webkit-scrollbar-thumb { background: #BFDBFE; border-radius: 9999px; }
   </style>
 </head>
 <body class="text-slate-900 antialiased relative overflow-x-hidden">
@@ -60,9 +67,9 @@
       <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
         <a href="index.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Home</a>
         <a href="layanan.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Layanan</a>
-        <a href="portofolio.html" class="px-4 py-1.5 rounded-full bg-blue-700 text-white font-semibold">Portofolio</a>
+        <a href="portofolio.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Portofolio</a>
         <a href="blog.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Blog</a>
-        <a href="tentang.html" class="px-4 py-1.5 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">Tentang Kami</a>
+        <a href="tentang.html" class="px-4 py-1.5 rounded-full bg-blue-700 text-white font-semibold">Tentang Kami</a>
       </nav>
 
       <a href="layanan.html#order" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition flex items-center gap-1.5">
@@ -74,97 +81,315 @@
     <nav class="md:hidden max-w-lg mx-auto mt-2 bg-white/95 backdrop-blur-md border border-blue-100 rounded-full p-1 flex justify-between text-[11px] font-semibold shadow-sm overflow-x-auto">
       <a href="index.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Home</a>
       <a href="layanan.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Layanan</a>
-      <a href="portofolio.html" class="flex-1 text-center py-1.5 px-2 rounded-full bg-blue-700 text-white">Portofolio</a>
+      <a href="portofolio.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Portofolio</a>
       <a href="blog.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Blog</a>
-      <a href="tentang.html" class="flex-1 text-center py-1.5 px-2 rounded-full text-slate-600">Tentang</a>
+      <a href="tentang.html" class="flex-1 text-center py-1.5 px-2 rounded-full bg-blue-700 text-white">Tentang</a>
     </nav>
   </div>
 
   <!-- MAIN CONTENT -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 space-y-10">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 space-y-16">
 
-    <!-- Judul Portofolio -->
-    <section class="text-center max-w-2xl mx-auto">
-      <div class="fly-in inline-flex items-center gap-2 bg-white border border-blue-200/80 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-800 shadow-sm mb-4">
-        <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-        <span><span data-count="14">0</span> Karya Pilihan</span>
+    <!-- Hero Tentang Kami -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 bg-white border border-blue-100 rounded-3xl p-7 sm:p-10 flex flex-col justify-between shadow-sm">
+        <div>
+          <div class="fly-in inline-flex items-center gap-2 bg-blue-50 border border-blue-200/80 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-800 mb-5">
+            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+            <span>Tentang Amany Creative</span>
+          </div>
+
+          <h1 class="fly-in delay-1 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-4">
+            Informasi Rumit Jadi Visual yang <span class="text-blue-600">Jelas</span>
+          </h1>
+
+          <p class="fly-in delay-2 text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+            Poster &amp; infografis terjangkau untuk <strong>mahasiswa</strong>, <strong>akademisi</strong>, dan <strong>UMKM</strong>.
+          </p>
+
+          <!-- Angka berjalan -->
+          <div class="fly-in grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-blue-50/70 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-700">Rp<span data-count="15">0</span>rb</div>
+              <div class="text-[11px] text-slate-500 font-semibold">Harga mulai</div>
+            </div>
+            <div class="bg-blue-50/70 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-700"><span data-count="50">0</span>%</div>
+              <div class="text-[11px] text-slate-500 font-semibold">DP di awal</div>
+            </div>
+            <div class="bg-blue-50/70 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-700"><span data-count="14">0</span></div>
+              <div class="text-[11px] text-slate-500 font-semibold">Karya</div>
+            </div>
+            <div class="bg-blue-50/70 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-blue-700"><span data-count="2">0</span>x</div>
+              <div class="text-[11px] text-slate-500 font-semibold">Revisi minor</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-blue-100 flex flex-wrap items-center gap-3">
+          <a href="layanan.html" class="bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition">
+            Lihat Layanan &amp; Harga &rarr;
+          </a>
+          <a href="portofolio.html" class="bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition">
+            Jelajahi Portofolio
+          </a>
+        </div>
       </div>
-      <h1 class="fly-in text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
-        Portofolio
-      </h1>
-      <p class="fly-in delay-1 text-slate-600 text-sm sm:text-base">
-        Klik gambar mana pun untuk melihat tampilan penuh.
-      </p>
+
+      <!-- Panel interaktif: Cocok untuk siapa -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-blue-900 via-blue-800 to-sky-900 text-white rounded-3xl p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+        <div class="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-sky-400/20 blur-2xl"></div>
+        <!-- Kartu mini melayang -->
+        <div class="float-a pointer-events-none absolute top-5 right-5 w-14 h-16 rounded-xl bg-white/10 border border-white/20 p-2 hidden sm:block">
+          <div class="h-6 rounded-md bg-sky-300/40 mb-1.5"></div><div class="h-1.5 rounded bg-white/40 mb-1"></div><div class="h-1.5 w-2/3 rounded bg-white/30"></div>
+        </div>
+        <div class="float-b pointer-events-none absolute bottom-24 right-8 w-16 h-12 rounded-xl bg-white/10 border border-white/20 p-2 items-end gap-1 hidden sm:flex">
+          <div class="w-2 h-3 bg-sky-300/60 rounded-t"></div><div class="w-2 h-6 bg-sky-300/80 rounded-t"></div><div class="w-2 h-4 bg-white/70 rounded-t"></div>
+        </div>
+
+        <div class="z-10 space-y-5">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 text-sky-200 px-3 py-1 rounded-full">Cocok untuk siapa?</span>
+          <div class="flex gap-2" id="segTabs">
+            <button type="button" data-seg="mahasiswa" onclick="pilihSegmen('mahasiswa')" class="seg-btn px-4 py-2 rounded-full text-xs font-bold transition">Mahasiswa</button>
+            <button type="button" data-seg="akademisi" onclick="pilihSegmen('akademisi')" class="seg-btn px-4 py-2 rounded-full text-xs font-bold transition">Akademisi</button>
+            <button type="button" data-seg="umkm" onclick="pilihSegmen('umkm')" class="seg-btn px-4 py-2 rounded-full text-xs font-bold transition">UMKM</button>
+          </div>
+          <div id="segBox" class="swap-in min-h-[7.5rem]">
+            <h2 id="segJudul" class="text-2xl font-extrabold leading-tight"></h2>
+            <p id="segDesc" class="text-sm text-blue-100 mt-2"></p>
+            <span id="segHarga" class="inline-block mt-3 bg-sky-400 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-full"></span>
+          </div>
+        </div>
+        <a id="segLink" href="layanan.html" class="z-10 mt-8 pt-5 border-t border-white/15 text-xs font-bold text-sky-200 hover:text-white transition">Lihat paket yang cocok &rarr;</a>
+      </div>
     </section>
 
-    <!-- Strip karya berjalan (BARU) -->
-    <div class="fly-in overflow-hidden bg-white/85 backdrop-blur border border-blue-100 rounded-3xl py-3 shadow-sm">
-      <div id="strip" class="marquee-track items-center gap-3 px-3"></div>
-    </div>
+    <!-- Bagian Video Showreel (Kotak berjarak, gradasi biru & live motion canvas) -->
+    <section class="fly-in rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 text-white p-6 sm:p-10 relative overflow-hidden border border-blue-200/30 shadow-lg">
+      <canvas id="showreelCanvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-55"></canvas>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-950/85 via-blue-900/65 to-sky-900/75"></div>
 
-    <!-- Kontrol: filter harga, urutan, favorit (BARU) -->
-    <section class="space-y-4">
-      <div id="filterBar" class="flex flex-wrap justify-center gap-2"></div>
-      <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
-        <label for="urut" class="font-bold text-slate-500">Urutkan:</label>
-        <select id="urut" class="rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500">
-          <option value="asli">Urutan #01 – #14</option>
-          <option value="murah">Harga termurah</option>
-          <option value="mahal">Harga termahal</option>
-          <option value="acak">Acak</option>
-        </select>
-        <span id="hasilInfo" class="font-semibold text-slate-500"></span>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white/15 text-sky-200 px-3.5 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
+            <span>Cuplikan Motion &amp; Proses Visual</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+            Cuplikan Gerak Visual &amp; Alur Penyajian Informasi
+          </h2>
+          <p class="text-sm text-blue-100/90 leading-relaxed max-w-xl">
+            Montase gerak halus elemen poster, bagan infografis, dan identitas brand dalam bingkai biru berjarak agar teks tetap jelas dan nyaman dilihat.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="button" id="btnToggleShowreel" onclick="toggleShowreel()" class="bg-white hover:bg-sky-50 text-blue-950 text-xs font-bold px-5 py-2.5 rounded-full transition">
+              Jeda Animasi
+            </button>
+            <a href="portofolio.html" class="bg-blue-600/80 hover:bg-blue-600 border border-sky-300/30 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">
+              Lihat Hasil Karya &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold text-sky-200">
+              <span>AMANY CREATIVE • MOTION REEL</span>
+              <span id="reelStatus">AKTIF</span>
+            </div>
+            <div class="h-32 rounded-xl bg-gradient-to-tr from-blue-950/80 via-blue-800/70 to-sky-500/40 border border-white/15 p-4 flex flex-col justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-300"></span>
+                <span class="h-2 w-24 rounded-full bg-white/40"></span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="h-2.5 w-3/4 rounded-full bg-white/80"></div>
+                <div class="h-2 w-1/2 rounded-full bg-sky-200/60"></div>
+              </div>
+            </div>
+            <p class="text-xs text-blue-100/85">
+              Poster edukasi, infografis data, dan bundling konten media sosial.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 14 PORTOFOLIO SERAGAM 1:1 (dirender otomatis) -->
-    <section>
-      <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      <div id="kosong" class="hidden text-center bg-white border border-blue-100 rounded-3xl p-10">
-        <div class="text-lg font-bold text-slate-900">Belum ada karya di pilihan ini</div>
-        <p class="text-sm text-slate-500 mt-1">Pilih filter lain atau tampilkan semua karya.</p>
-        <button type="button" onclick="setFilter('semua')" class="mt-4 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">Tampilkan semua</button>
+    <!-- Prinsip Kami: kartu balik -->
+    <section class="space-y-6">
+      <div class="fly-in">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Prinsip Kami</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">3 Hal yang Kami Pegang</h2>
+        <p class="text-xs text-slate-500 mt-1">Arahkan kursor atau ketuk kartu untuk melihat detail.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="fly-in flip cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face bg-white border border-blue-100 p-6 flex flex-col justify-between shadow-sm">
+              <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 font-extrabold text-sm flex items-center justify-center">01</div>
+              <h3 class="font-bold text-lg text-slate-900">Hierarki yang Jelas</h3>
+            </div>
+            <div class="flip-face flip-back bg-blue-700 text-white p-6 flex items-center">
+              <p class="text-sm leading-relaxed">Judul, poin utama, dan detail disusun berjenjang agar inti pesan langsung tertangkap.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fly-in delay-1 flip cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face bg-white border border-blue-100 p-6 flex flex-col justify-between shadow-sm">
+              <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 font-extrabold text-sm flex items-center justify-center">02</div>
+              <h3 class="font-bold text-lg text-slate-900">Estetika Bersih</h3>
+            </div>
+            <div class="flip-face flip-back bg-blue-700 text-white p-6 flex items-center">
+              <p class="text-sm leading-relaxed">Komposisi rapi dan mudah dibaca, baik di layar sosmed maupun hasil cetak.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fly-in delay-2 flip cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face bg-white border border-blue-100 p-6 flex flex-col justify-between shadow-sm">
+              <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 font-extrabold text-sm flex items-center justify-center">03</div>
+              <h3 class="font-bold text-lg text-slate-900">Komunikasi Praktis</h3>
+            </div>
+            <div class="flip-face flip-back bg-blue-700 text-white p-6 flex items-center">
+              <p class="text-sm leading-relaxed">Brief, DP 50%, dan revisi minor semuanya lewat WhatsApp dengan alur lugas.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Ajakan akhir (BARU) -->
-    <section class="fly-in rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 text-white px-7 py-9 text-center relative overflow-hidden">
+    <!-- Alur Kerja 4 Langkah (stepper interaktif) -->
+    <section class="fly-in bg-white border border-blue-100 rounded-3xl p-6 sm:p-9 space-y-6 shadow-sm">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Cara Kerja</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Dari Brief Sampai Desain Jadi</h2>
+      </div>
+
+      <div class="h-1.5 rounded-full bg-blue-50 overflow-hidden"><div id="alurBar" class="h-full rounded-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-500" style="width:25%"></div></div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="alurBtns">
+        <button type="button" onclick="pilihLangkah(0, true)" class="alur-btn rounded-2xl p-4 text-left border transition"><div class="text-[11px] font-extrabold uppercase">Langkah 01</div><div class="font-bold text-sm mt-0.5">Brief WA</div></button>
+        <button type="button" onclick="pilihLangkah(1, true)" class="alur-btn rounded-2xl p-4 text-left border transition"><div class="text-[11px] font-extrabold uppercase">Langkah 02</div><div class="font-bold text-sm mt-0.5">DP 50%</div></button>
+        <button type="button" onclick="pilihLangkah(2, true)" class="alur-btn rounded-2xl p-4 text-left border transition"><div class="text-[11px] font-extrabold uppercase">Langkah 03</div><div class="font-bold text-sm mt-0.5">Proses Desain</div></button>
+        <button type="button" onclick="pilihLangkah(3, true)" class="alur-btn rounded-2xl p-4 text-left border transition"><div class="text-[11px] font-extrabold uppercase">Langkah 04</div><div class="font-bold text-sm mt-0.5">Revisi &amp; Final</div></button>
+      </div>
+
+      <p id="alurDesc" class="swap-in text-sm sm:text-base text-slate-700 bg-blue-50/70 rounded-2xl px-5 py-4"></p>
+    </section>
+
+    <!-- FAQ Lengkap -->
+    <section class="fly-in bg-sky-100/80 border border-blue-200 rounded-3xl p-6 sm:p-9 space-y-5">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Pertanyaan Umum</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Sering Ditanyakan</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+        <details class="faq bg-white rounded-2xl px-5 py-4 border border-blue-100">
+          <summary class="flex items-center justify-between gap-3 text-sm font-bold text-slate-900">Cara mulai memesan? <span class="faq-icon text-xl text-blue-600">+</span></summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">Pilih paket di halaman Layanan, lalu isi form Order Brief. Pesanan langsung terkirim ke WhatsApp.</p>
+        </details>
+        <details class="faq bg-white rounded-2xl px-5 py-4 border border-blue-100">
+          <summary class="flex items-center justify-between gap-3 text-sm font-bold text-slate-900">Pembayaran &amp; revisi? <span class="faq-icon text-xl text-blue-600">+</span></summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">DP 50% di awal lewat Transfer atau QRIS. Setiap paket sudah termasuk revisi minor.</p>
+        </details>
+        <details class="faq bg-white rounded-2xl px-5 py-4 border border-blue-100">
+          <summary class="flex items-center justify-between gap-3 text-sm font-bold text-slate-900">Boleh konsultasi dulu? <span class="faq-icon text-xl text-blue-600">+</span></summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">Boleh. Kirim ringkasan materi lewat WhatsApp, nanti dicarikan paket yang pas.</p>
+        </details>
+        <details class="faq bg-white rounded-2xl px-5 py-4 border border-blue-100">
+          <summary class="flex items-center justify-between gap-3 text-sm font-bold text-slate-900">Ukuran sosmed &amp; cetak? <span class="faq-icon text-xl text-blue-600">+</span></summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">Bisa. Sebutkan ukuran yang dibutuhkan sejak di brief.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Formulir Khusus Kontak & Komplain -->
+    <section id="kontak" class="fly-in bg-white border border-blue-100 rounded-3xl p-6 sm:p-9 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-3.5 py-1 rounded-full">Kontak &amp; Komplain</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">Sampaikan Pesan, Pertanyaan, atau Komplain</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Lengkapi identitas pengguna, email, nomor kontak, tanggal, serta isian komplain atau pesan. Setelah diisi, klik Kirim WA untuk mengirim ringkasan ke WhatsApp Amany Creative.
+          </p>
+          <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-4 space-y-2 text-xs text-slate-700">
+            <div class="font-bold text-blue-900">Saluran Resmi Amany Creative</div>
+            <div>WhatsApp Tujuan: <span class="font-semibold">6285647389408</span></div>
+            <div>Pembayaran: <span class="font-semibold">Transfer &amp; QRIS (DP 50%)</span></div>
+            <div>Layanan: <span class="font-semibold">Poster, Infografis &amp; Bundling</span></div>
+          </div>
+        </div>
+
+        <form id="formKontak" class="lg:col-span-7 space-y-4" onsubmit="kirimKontakWA(event)">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="kontakNama" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap</label>
+              <input id="kontakNama" type="text" required placeholder="Nama lengkap Anda" class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label for="kontakEmail" class="block text-xs font-bold text-slate-700 mb-1.5">Email Pengguna</label>
+              <input id="kontakEmail" type="email" required placeholder="nama@email.com" class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="kontakWa" class="block text-xs font-bold text-slate-700 mb-1.5">Nomor Kontak / WhatsApp</label>
+              <input id="kontakWa" type="tel" required placeholder="Contoh: 081234567890" class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label for="kontakTanggal" class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal</label>
+              <input id="kontakTanggal" type="date" required class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+
+          <div>
+            <label for="kontakJenis" class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Keperluan</label>
+            <select id="kontakJenis" class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
+              <option value="Komplain / Kendala Pesanan">Komplain / Kendala Pesanan</option>
+              <option value="Pertanyaan & Konsultasi">Pertanyaan &amp; Konsultasi</option>
+              <option value="Revisi / Konfirmasi File">Revisi / Konfirmasi File</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="kontakKomplain" class="block text-xs font-bold text-slate-700 mb-1.5">Isian Komplain / Pesan</label>
+            <textarea id="kontakKomplain" rows="4" required placeholder="Tuliskan detail komplain, kendala, atau pesan Anda secara jelas..." class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a id="linkKirimWA" href="https://wa.me/6285647389408" target="_blank" rel="noopener noreferrer" onclick="siapkanLinkWA(event)" class="bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition inline-flex items-center gap-1.5">
+              <span>Kirim WA</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <button type="button" onclick="salinPesanKontak()" class="bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs sm:text-sm font-bold px-5 py-3 rounded-full transition">
+              Salin Teks
+            </button>
+          </div>
+          <p id="statusKontak" class="text-xs font-semibold text-blue-700 min-h-[1.25rem]"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Ajakan akhir -->
+    <section class="fly-in rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 text-white px-7 py-10 sm:py-12 text-center relative overflow-hidden">
       <div class="pointer-events-none absolute -top-20 -left-16 w-64 h-64 rounded-full bg-sky-400/20 blur-3xl"></div>
-      <h2 class="relative text-2xl font-extrabold">Suka Salah Satu Gayanya?</h2>
-      <p class="relative text-sm text-blue-100 mt-1.5 mb-5">Kirim brief-mu, desain dibuat sesuai kebutuhan.</p>
-      <a href="layanan.html#order" class="relative inline-block bg-white hover:bg-sky-50 text-blue-950 text-xs sm:text-sm font-bold px-7 py-3 rounded-full transition">Isi Order Brief &rarr;</a>
+      <h2 class="relative text-2xl sm:text-3xl font-extrabold">Siap Rapikan Desainmu?</h2>
+      <p class="relative text-sm text-blue-100 mt-2 mb-6">Mulai dari Rp15.000, DP 50%.</p>
+      <div class="relative flex flex-wrap justify-center gap-3">
+        <a href="layanan.html#order" class="bg-white hover:bg-sky-50 text-blue-950 text-xs sm:text-sm font-bold px-7 py-3 rounded-full transition">Isi Order Brief &rarr;</a>
+        <a href="https://wa.me/6285647389408" target="_blank" rel="noopener noreferrer" class="bg-blue-600/80 hover:bg-blue-600 border border-sky-300/30 text-white text-xs sm:text-sm font-bold px-7 py-3 rounded-full transition">Chat WhatsApp</a>
+      </div>
     </section>
 
   </main>
-
-  <!-- LIGHTBOX PREVIEW GAMBAR -->
-  <div id="lightbox" class="fixed inset-0 z-[65] hidden bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4" onclick="tutupLightbox()">
-    <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-blue-100">
-        <div class="flex items-center gap-3 flex-wrap">
-          <span id="lightboxLabel" class="text-xs font-bold text-slate-500 uppercase"></span>
-          <span id="lightboxHarga" class="text-lg font-extrabold text-blue-700"></span>
-          <span id="lightboxCount" class="text-[11px] font-bold text-slate-400"></span>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" id="lbLike" onclick="toggleFav(lbIdx)" aria-label="Favorit" class="w-9 h-9 rounded-full border text-base transition"></button>
-          <button type="button" id="lbPlay" onclick="toggleAuto()" class="px-3 h-9 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-800 text-[11px] font-bold transition">&#9654; Putar</button>
-          <button type="button" onclick="tutupLightbox()" class="w-9 h-9 rounded-full bg-blue-50 hover:bg-blue-100 text-slate-700 font-bold text-sm flex items-center justify-center transition">&times;</button>
-        </div>
-      </div>
-
-      <div class="relative bg-blue-50/50 p-4 flex items-center justify-center max-h-[70vh] overflow-hidden" id="lbStage">
-        <button type="button" onclick="geserLightbox(-1)" aria-label="Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow font-bold text-blue-900">&larr;</button>
-        <img id="lightboxImg" src="" alt="" onclick="zoomGambar(event)" class="zoom-img cursor-zoom-in max-h-[62vh] max-w-full w-auto h-auto rounded-2xl object-contain">
-        <button type="button" onclick="geserLightbox(1)" aria-label="Berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow font-bold text-blue-900">&rarr;</button>
-      </div>
-
-      <div class="px-5 py-3 border-t border-blue-100 flex flex-col sm:flex-row sm:items-center gap-3">
-        <div id="thumbs" class="flex gap-2 overflow-x-auto flex-1 pb-1"></div>
-        <a id="lbOrder" href="layanan.html#order" class="shrink-0 text-center bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">Pesan desain seperti ini &rarr;</a>
-      </div>
-    </div>
-  </div>
 
   <!-- FOOTER LENGKAP BIRU NAVY -->
   <footer class="fly-in bg-blue-950 text-blue-100 pt-14 pb-10 px-4 sm:px-6 mt-8">
@@ -191,9 +416,9 @@
           <ul class="space-y-2.5 text-sm">
             <li><a href="index.html" class="hover:text-white transition">Home</a></li>
             <li><a href="layanan.html" class="hover:text-white transition">Layanan &amp; Harga</a></li>
-            <li><a href="portofolio.html" class="text-sky-300 font-semibold">Portofolio</a></li>
+            <li><a href="portofolio.html" class="hover:text-white transition">Portofolio</a></li>
             <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
-            <li><a href="tentang.html" class="hover:text-white transition">Tentang Kami</a></li>
+            <li><a href="tentang.html" class="text-sky-300 font-semibold">Tentang Kami</a></li>
           </ul>
         </div>
 
@@ -219,254 +444,170 @@
     </div>
   </footer>
 
-  <div id="toast" class="hide-toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-blue-950 text-white text-xs font-semibold px-5 py-3 rounded-full shadow-xl max-w-[90vw] text-center"></div>
   <button id="toTop" type="button" aria-label="Kembali ke atas" class="hidden-btn fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-950/25">&uarr;</button>
 
   <script>
-    // Data 14 karya (urutan #01 - #14)
-    // Data 14 karya (urutan #01 - #14)
-    const KARYA = [
-      { src: 'portofolio 01.png', harga: 35000 },
-      { src: 'portofolio 02.png', harga: 40000 },
-      { src: 'portofolio 03.jpeg', harga: 35000 },
-      { src: 'portofolio 04.jpeg', harga: 35000 },
-      { src: 'portofolio 05.jpeg', harga: 45000 },
-      { src: 'portofolio 06.jpeg', harga: 40000 },
-      { src: 'portofolio 07.png', harga: 40000 },
-      { src: 'portofolio 08.png', harga: 35000 },
-      { src: 'portofolio 09.png', harga: 30000 },
-      { src: 'portofolio 10.png', harga: 35000 },
-      { src: 'portofolio 11.png', harga: 35000 },
-      { src: 'portofolio 12.png', harga: 35000 },
-      { src: 'portofolio 13.png', harga: 35000 },
-      { src: 'portofolio 14.png', harga: 35000 }
-    ].map((k, i) => {
-      const no = String(i + 1).padStart(2, '0');
-      const medsos = [0, 2, 3, 7, 12, 13];
-      const edukasi = [1, 4, 5, 6];
-      const brandKit = [8, 9, 10, 11];
-      const kategori = medsos.includes(i)
-        ? 'Media Sosial & Promosi'
-        : edukasi.includes(i)
-          ? 'Edukasi dan Data Visual'
-          : brandKit.includes(i)
-            ? 'Identitas Brand & Kit'
-            : '';
-      return { ...k, id: i, label: 'Portofolio #' + no, no, kategori, hargaTxt: 'Rp' + k.harga.toLocaleString('id-ID') };
-    });
-
-    const placeholder = (no) => `https://placehold.co/600x600/DBEAFE/1E3A8A?text=Portofolio+%23${no}`;
-    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-
-    // Favorit (aman jika storage tidak tersedia)
-    let fav = {};
-    try { fav = JSON.parse(localStorage.getItem('ac_porto_fav') || '{}'); } catch (e) {}
-    const simpanFav = () => { try { localStorage.setItem('ac_porto_fav', JSON.stringify(fav)); } catch (e) {} };
-    const jumlahFav = () => Object.keys(fav).filter((k) => fav[k]).length;
-
-    let toastTimer;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hide-toast');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hide-toast'), 2200);
-    }
-
-    // ---- Filter, urutan, render ----
-    let filterAktif = 'semua';
-    let tampil = KARYA.map((k) => k.id);
-
-    function renderFilter() {
-      const tingkat = [...new Set(KARYA.map((k) => k.harga))].sort((a, b) => a - b);
-      const pill = (label, aktif, val) =>
-        `<button type="button" onclick="setFilter('${val}')" class="px-4 py-1.5 rounded-full text-xs font-bold transition ${aktif ? 'bg-blue-700 text-white' : 'bg-white text-slate-600 border border-blue-100 hover:bg-blue-50'}">${label}</button>`;
-      document.getElementById('filterBar').innerHTML =
-        pill('Semua', filterAktif === 'semua', 'semua') +
-        tingkat.map((h) => pill('Rp' + (h / 1000) + 'rb', filterAktif === String(h), h)).join('') +
-        pill('&#9829; Favorit (' + jumlahFav() + ')', filterAktif === 'fav', 'fav');
-    }
-
-    function setFilter(v) { filterAktif = String(v); renderFilter(); renderGrid(); }
-
-    function renderGrid() {
-      const urut = document.getElementById('urut').value;
-      let list = KARYA.filter((k) =>
-        filterAktif === 'semua' || (filterAktif === 'fav' ? fav[k.id] : String(k.harga) === filterAktif));
-      if (urut === 'murah') list.sort((a, b) => a.harga - b.harga || a.id - b.id);
-      if (urut === 'mahal') list.sort((a, b) => b.harga - a.harga || a.id - b.id);
-      if (urut === 'acak') list.sort(() => Math.random() - 0.5);
-      tampil = list.map((k) => k.id);
-
-      document.getElementById('grid').innerHTML = list.map((k, n) => `
-        <article style="animation-delay:${n * 55}ms" class="card-in blue-card bg-white border border-blue-100 rounded-3xl overflow-hidden flex flex-col">
-          <div class="tilt-wrap relative group">
-            <button type="button" onclick="bukaLightbox(${n})" class="w-full aspect-square bg-gradient-to-br from-blue-100 to-sky-100 overflow-hidden block relative">
-              <img src="${esc(k.src)}" alt="${k.label}" loading="lazy" onerror="this.onerror=null;this.src='${placeholder(k.no)}'" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-              <span class="absolute inset-0 bg-blue-950/55 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">&#128269; Lihat tampilan penuh</span>
-            </button>
-            <button type="button" onclick="toggleFav(${k.id})" aria-label="Favorit" class="absolute top-3 right-3 w-9 h-9 rounded-full shadow text-base transition ${fav[k.id] ? 'bg-rose-50 text-rose-500' : 'bg-white/90 text-slate-400 hover:text-rose-400'}">${fav[k.id] ? '&#9829;' : '&#9825;'}</button>
-          </div>
-          <div class="px-5 py-4 border-t border-blue-50 flex items-center justify-between gap-2">
-            <div>
-              ${k.kategori ? `<div class="text-[11px] font-bold text-blue-600">${k.kategori}</div>` : ''}
-              <span class="text-xs font-semibold text-slate-500">${k.label}</span>
-            </div>
-            <span class="text-base font-extrabold text-blue-700">${k.hargaTxt}</span>
-          </div>
-        </article>`).join('');
-
-      document.getElementById('kosong').classList.toggle('hidden', list.length > 0);
-      document.getElementById('hasilInfo').textContent = 'Menampilkan ' + list.length + ' dari ' + KARYA.length + ' karya';
-    }
-
-    function toggleFav(id) {
-      fav[id] = !fav[id];
-      simpanFav();
-      renderFilter();
-      const buka = !document.getElementById('lightbox').classList.contains('hidden');
-      renderGrid();
-      if (buka) renderLbAksi();
-      showToast(fav[id] ? KARYA[id].label + ' ditambahkan ke favorit' : 'Dihapus dari favorit');
-    }
-
-    document.getElementById('urut').addEventListener('change', renderGrid);
-
-    // ---- Efek miring 3D saat kursor bergerak (hanya perangkat dengan mouse) ----
-    if (window.matchMedia('(hover: hover)').matches) {
-      const grid = document.getElementById('grid');
-      grid.addEventListener('mousemove', (e) => {
-        const w = e.target.closest('.tilt-wrap');
-        if (!w) return;
-        const r = w.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        w.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-      });
-      grid.addEventListener('mouseout', (e) => {
-        const w = e.target.closest('.tilt-wrap');
-        if (w && !w.contains(e.relatedTarget)) w.style.transform = '';
+    // 1. Segmen: Mahasiswa / Akademisi / UMKM
+    const segData = {
+      mahasiswa: { judul: 'Tugas, Presentasi & Event Kampus', desc: 'Poster tugas dan publikasi acara kampus yang rapi.', harga: 'Mulai Rp15rb' },
+      akademisi: { judul: 'Infografis Riset & Edukasi', desc: 'Data dan alur penelitian jadi visual yang mudah dipahami.', harga: 'Rp25rb – Rp55rb' },
+      umkm: { judul: 'Promosi & Bundling 3 Desain', desc: 'Poster promo dan seri konten dengan gaya yang seragam.', harga: 'Rp50rb – Rp75rb' }
+    };
+    function pilihSegmen(key) {
+      const d = segData[key];
+      const box = document.getElementById('segBox');
+      document.getElementById('segJudul').textContent = d.judul;
+      document.getElementById('segDesc').textContent = d.desc;
+      document.getElementById('segHarga').textContent = d.harga;
+      box.classList.remove('swap-in'); void box.offsetWidth; box.classList.add('swap-in');
+      document.querySelectorAll('.seg-btn').forEach((b) => {
+        b.className = 'seg-btn px-4 py-2 rounded-full text-xs font-bold transition ' +
+          (b.dataset.seg === key ? 'bg-white text-blue-900' : 'bg-white/10 text-blue-100 hover:bg-white/20');
       });
     }
+    pilihSegmen('mahasiswa');
 
-    // ---- Strip berjalan ----
-    document.getElementById('strip').innerHTML = [...KARYA, ...KARYA].map((k) =>
-      `<button type="button" onclick="bukaDariStrip(${k.id})" class="shrink-0 w-24 h-24 rounded-2xl overflow-hidden border border-blue-100 bg-gradient-to-br from-blue-100 to-sky-100 hover:scale-105 transition">
-        <img src="${esc(k.src)}" alt="${k.label}" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover">
-      </button>`).join('');
+    // 2. Live motion showreel berbasis canvas
+    const reelCanvas = document.getElementById('showreelCanvas');
+    const reelCtx = reelCanvas ? reelCanvas.getContext('2d') : null;
+    let reelAktif = true;
+    let reelRaf;
+    const shapes = Array.from({ length: 10 }, (_, i) => ({
+      x: (i + 1) * 90,
+      y: 40 + (i % 4) * 55,
+      w: 44 + (i % 3) * 18,
+      h: 28 + (i % 2) * 16,
+      vx: (i % 2 === 0 ? 1 : -1) * (0.35 + (i % 3) * 0.12),
+      vy: (i % 3 === 0 ? 0.25 : -0.22)
+    }));
 
-    function bukaDariStrip(id) {
-      if (!tampil.includes(id)) { filterAktif = 'semua'; renderFilter(); renderGrid(); }
-      bukaLightbox(tampil.indexOf(id));
+    function resizeReel() {
+      if (!reelCanvas) return;
+      const rect = reelCanvas.parentElement.getBoundingClientRect();
+      reelCanvas.width = Math.max(1, Math.floor(rect.width));
+      reelCanvas.height = Math.max(1, Math.floor(rect.height));
     }
 
-    // ---- Lightbox ----
-    let lbPos = 0, lbIdx = 0, autoTimer = null, zoomed = false;
-
-    function renderLbAksi() {
-      const b = document.getElementById('lbLike');
-      b.className = 'w-9 h-9 rounded-full border text-base transition ' + (fav[lbIdx] ? 'bg-rose-50 border-rose-200 text-rose-500' : 'bg-white border-blue-100 text-slate-400 hover:bg-blue-50');
-      b.innerHTML = fav[lbIdx] ? '&#9829;' : '&#9825;';
+    function drawReel() {
+      if (!reelCtx || !reelCanvas) return;
+      reelCtx.clearRect(0, 0, reelCanvas.width, reelCanvas.height);
+      shapes.forEach((s) => {
+        if (reelAktif) {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.x < -s.w) s.x = reelCanvas.width + 20;
+          if (s.x > reelCanvas.width + 20) s.x = -s.w;
+          if (s.y < -s.h) s.y = reelCanvas.height + 20;
+          if (s.y > reelCanvas.height + 20) s.y = -s.h;
+        }
+        reelCtx.fillStyle = 'rgba(125, 211, 252, 0.22)';
+        reelCtx.strokeStyle = 'rgba(224, 242, 254, 0.35)';
+        reelCtx.lineWidth = 1;
+        reelCtx.beginPath();
+        reelCtx.roundRect(s.x, s.y, s.w, s.h, 10);
+        reelCtx.fill();
+        reelCtx.stroke();
+      });
+      reelRaf = requestAnimationFrame(drawReel);
     }
 
-    function tampilkanLightbox() {
-      const k = KARYA[tampil[lbPos]];
-      lbIdx = k.id;
-      const img = document.getElementById('lightboxImg');
-      zoomed = false;
-      img.style.transform = '';
-      img.classList.add('cursor-zoom-in');
-      img.classList.remove('cursor-zoom-out');
-      img.onerror = function () { this.onerror = null; this.src = placeholder(k.no); };
-      img.src = k.src;
-      img.alt = k.label;
-      document.getElementById('lightboxLabel').textContent = k.kategori ? `${k.kategori} • ${k.label}` : k.label;
-      document.getElementById('lightboxHarga').textContent = k.hargaTxt;
-      document.getElementById('lightboxCount').textContent = (lbPos + 1) + ' / ' + tampil.length;
-      document.getElementById('lbOrder').href = 'layanan.html#order';
-      renderLbAksi();
-
-      const thumbs = document.getElementById('thumbs');
-      thumbs.innerHTML = tampil.map((id, n) =>
-        `<button type="button" onclick="lbPos=${n}; tampilkanLightbox()" class="shrink-0 w-12 h-12 rounded-xl overflow-hidden border-2 transition ${n === lbPos ? 'border-blue-600' : 'border-transparent opacity-60 hover:opacity-100'} bg-blue-100">
-          <img src="${esc(KARYA[id].src)}" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover">
-        </button>`).join('');
-      const aktif = thumbs.children[lbPos];
-      if (aktif) aktif.scrollIntoView({ block: 'nearest', inline: 'center' });
+    function toggleShowreel() {
+      reelAktif = !reelAktif;
+      document.getElementById('btnToggleShowreel').textContent = reelAktif ? 'Jeda Animasi' : 'Putar Animasi';
+      document.getElementById('reelStatus').textContent = reelAktif ? 'AKTIF' : 'JEDA';
     }
 
-    function bukaLightbox(pos) {
-      lbPos = pos;
-      tampilkanLightbox();
-      const modal = document.getElementById('lightbox');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
+    if (reelCanvas && reelCtx) {
+      resizeReel();
+      window.addEventListener('resize', resizeReel, { passive: true });
+      drawReel();
     }
 
-    function tutupLightbox() {
-      const modal = document.getElementById('lightbox');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.classList.remove('overflow-hidden');
-      if (autoTimer) toggleAuto();
+    // 3. Alur kerja interaktif (bisa diklik, otomatis berganti sampai diklik)
+    const alurData = [
+      'Kirim materi, ukuran, dan paket lewat form Order Brief atau WhatsApp.',
+      'Bayar DP 50% lewat Transfer atau QRIS agar desain mulai dikerjakan.',
+      'Materi disusun menjadi poster atau infografis yang jelas dan rapi.',
+      'Ajukan revisi minor, lalu terima file final yang siap dipakai.'
+    ];
+    let alurIdx = 0;
+    let alurTimer;
+    function pilihLangkah(i, manual) {
+      alurIdx = i;
+      if (manual) clearInterval(alurTimer);
+      const p = document.getElementById('alurDesc');
+      p.textContent = alurData[i];
+      p.classList.remove('swap-in'); void p.offsetWidth; p.classList.add('swap-in');
+      document.getElementById('alurBar').style.width = ((i + 1) / alurData.length * 100) + '%';
+      document.querySelectorAll('.alur-btn').forEach((b, k) => {
+        b.className = 'alur-btn rounded-2xl p-4 text-left border transition ' +
+          (k === i ? 'bg-blue-700 text-white border-blue-700' : 'bg-blue-50/50 text-slate-800 border-blue-100 hover:bg-blue-100');
+      });
+    }
+    pilihLangkah(0);
+    alurTimer = setInterval(() => pilihLangkah((alurIdx + 1) % alurData.length), 3500);
+
+    // 4. Formulir kontak & komplain ke WhatsApp
+    const inputTgl = document.getElementById('kontakTanggal');
+    if (inputTgl && !inputTgl.value) {
+      inputTgl.value = new Date().toISOString().split('T')[0];
     }
 
-    function geserLightbox(step) {
-      if (!tampil.length) return;
-      lbPos = (lbPos + step + tampil.length) % tampil.length;
-      tampilkanLightbox();
+    function susunPesanKontak() {
+      const nama = document.getElementById('kontakNama').value.trim() || '-';
+      const email = document.getElementById('kontakEmail').value.trim() || '-';
+      const kontak = document.getElementById('kontakWa').value.trim() || '-';
+      const tanggal = document.getElementById('kontakTanggal').value || '-';
+      const jenis = document.getElementById('kontakJenis').value;
+      const komplain = document.getElementById('kontakKomplain').value.trim() || '-';
+
+      return [
+        `Halo Amany Creative, berikut form *${jenis}*:`,
+        `Tanggal: ${tanggal}`,
+        `Nama: ${nama}`,
+        `Email: ${email}`,
+        `Kontak/WA: ${kontak}`,
+        `Isi Komplain/Pesan: ${komplain}`
+      ].join('\n');
     }
 
-    function toggleAuto() {
-      const btn = document.getElementById('lbPlay');
-      if (autoTimer) {
-        clearInterval(autoTimer); autoTimer = null;
-        btn.innerHTML = '&#9654; Putar';
-      } else {
-        autoTimer = setInterval(() => geserLightbox(1), 2500);
-        btn.innerHTML = '&#10074;&#10074; Jeda';
+    function perbaruiHrefWA() {
+      const linkWA = document.getElementById('linkKirimWA');
+      if (!linkWA) return 'https://wa.me/6285647389408';
+      const url = 'https://wa.me/6285647389408?text=' + encodeURIComponent(susunPesanKontak());
+      linkWA.href = url;
+      return url;
+    }
+
+    function siapkanLinkWA(e) {
+      const form = document.getElementById('formKontak');
+      if (form && !form.checkValidity()) {
+        e.preventDefault();
+        form.reportValidity();
+        return;
       }
+      perbaruiHrefWA();
+      document.getElementById('statusKontak').textContent = 'Membuka WhatsApp (6285647389408) dengan isi form...';
     }
 
-    function zoomGambar(e) {
-      const img = e.currentTarget;
-      zoomed = !zoomed;
-      if (zoomed) {
-        const r = img.getBoundingClientRect();
-        const ox = ((e.clientX - r.left) / r.width) * 100;
-        const oy = ((e.clientY - r.top) / r.height) * 100;
-        img.style.transformOrigin = `${ox}% ${oy}%`;
-        img.style.transform = 'scale(1.9)';
-      } else {
-        img.style.transform = '';
-      }
-      img.classList.toggle('cursor-zoom-in', !zoomed);
-      img.classList.toggle('cursor-zoom-out', zoomed);
+    function kirimKontakWA(e) {
+      e.preventDefault();
+      const url = perbaruiHrefWA();
+      document.getElementById('statusKontak').textContent = 'Pesan siap dikirim ke WhatsApp (6285647389408).';
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    // Geser jari (swipe) di layar sentuh
-    let sentuhX = null;
-    const stage = document.getElementById('lbStage');
-    stage.addEventListener('touchstart', (e) => { sentuhX = e.touches[0].clientX; }, { passive: true });
-    stage.addEventListener('touchend', (e) => {
-      if (sentuhX === null) return;
-      const dx = e.changedTouches[0].clientX - sentuhX;
-      if (Math.abs(dx) > 50) geserLightbox(dx < 0 ? 1 : -1);
-      sentuhX = null;
-    });
+    function salinPesanKontak() {
+      const teks = susunPesanKontak();
+      perbaruiHrefWA();
+      navigator.clipboard?.writeText(teks).then(() => {
+        document.getElementById('statusKontak').textContent = 'Ringkasan pesan berhasil disalin.';
+      }).catch(() => {
+        document.getElementById('statusKontak').textContent = 'Silakan salin teks dari formulir secara manual.';
+      });
+    }
 
-    document.addEventListener('keydown', (e) => {
-      if (document.getElementById('lightbox').classList.contains('hidden')) return;
-      if (e.key === 'Escape') tutupLightbox();
-      if (e.key === 'ArrowLeft') geserLightbox(-1);
-      if (e.key === 'ArrowRight') geserLightbox(1);
-    });
-
-    renderFilter();
-    renderGrid();
-
-    // ---- Efek fly-in, angka berjalan, progress scroll ----
+    // 5. Efek fly-in
     const flyElements = document.querySelectorAll('.fly-in');
     if ('IntersectionObserver' in window) {
       flyElements.forEach((el) => el.classList.add('will-fly'));
@@ -481,17 +622,19 @@
       flyElements.forEach((el) => observer.observe(el));
     }
 
+    // 6. Angka berjalan
     document.querySelectorAll('[data-count]').forEach((el) => {
       const target = +el.dataset.count;
       const t0 = performance.now();
       function tick(now) {
-        const p = Math.min(1, (now - t0) / 1000);
+        const p = Math.min(1, (now - t0) / 1200);
         el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
         if (p < 1) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
     });
 
+    // 7. Progress bar scroll & tombol ke atas
     const scrollBar = document.getElementById('scrollBar');
     const toTop = document.getElementById('toTop');
     window.addEventListener('scroll', () => {
