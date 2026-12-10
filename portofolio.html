@@ -97,43 +97,38 @@
       </p>
     </section>
 
-    <!-- Banner Gambar Unggulan + Video/Motion Showreel (Kotak berjarak & gradasi biru) -->
+    <!-- Gambar Unggulan Statis + Motion Reel (Kotak berjarak & gradasi biru) -->
     <section class="fly-in rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 text-white p-6 sm:p-8 relative overflow-hidden border border-blue-200/30 shadow-lg">
       <canvas id="showreelCanvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-45"></canvas>
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-950/90 via-blue-900/70 to-sky-900/75"></div>
 
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <!-- Gambar statis unggulan yang jelas -->
         <div class="lg:col-span-5 grid grid-cols-2 gap-3">
           <button type="button" onclick="bukaDariStrip(6)" class="group rounded-2xl overflow-hidden border border-white/20 bg-blue-900/70 text-left relative aspect-square">
-            <img src="img/infografis.png" alt="Contoh Infografis Amany Creative" onerror="this.onerror=null;this.src='https://placehold.co/500x500/DBEAFE/1E3A8A?text=Infografis'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <img src="img/infografis.png" alt="Contoh Infografis" onerror="this.onerror=null;this.src='https://placehold.co/500x500/DBEAFE/1E3A8A?text=Infografis'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
             <span class="absolute bottom-2 left-2 bg-blue-950/85 text-sky-200 text-[10px] font-bold px-2.5 py-1 rounded-full">Infografis</span>
           </button>
           <button type="button" onclick="bukaDariStrip(1)" class="group rounded-2xl overflow-hidden border border-white/20 bg-blue-900/70 text-left relative aspect-square">
-            <img src="img/BMC GASPOLL WELL.png" alt="Contoh Desain BMC & Visual Amany Creative" onerror="this.onerror=null;this.src='https://placehold.co/500x500/DBEAFE/1E3A8A?text=BMC+Visual'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <img src="img/BMC GASPOLL WELL.png" alt="Contoh Visual BMC" onerror="this.onerror=null;this.src='https://placehold.co/500x500/DBEAFE/1E3A8A?text=BMC+Visual'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
             <span class="absolute bottom-2 left-2 bg-blue-950/85 text-sky-200 text-[10px] font-bold px-2.5 py-1 rounded-full">Visual &amp; Bagan</span>
           </button>
         </div>
 
-        <!-- Penjelasan & kontrol live motion showreel -->
         <div class="lg:col-span-7 space-y-3">
           <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white/15 text-sky-200 px-3.5 py-1 rounded-full">
             <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
             <span>Sorotan Karya &amp; Motion Reel</span>
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-            Poster, Infografis &amp; Visual yang Rapi Dibaca
+            Cuplikan Karya &amp; Gerak Visual
           </h2>
           <p class="text-sm text-blue-100/90 leading-relaxed">
-            Dilengkapi gambar karya pilihan agar tata letak terlihat jelas sekaligus animasi latar gerak lambat dalam bingkai biru berjarak agar judul tetap kontras.
+            Menampilkan gambar karya secara jelas sekaligus efek gerak halus dalam bingkai biru berjarak agar teks tetap kontras.
           </p>
           <div class="pt-2 flex flex-wrap items-center gap-3">
             <button type="button" id="btnToggleShowreel" onclick="toggleShowreel()" class="bg-white hover:bg-sky-50 text-blue-950 text-xs font-bold px-5 py-2.5 rounded-full transition">
               Jeda Motion Reel
             </button>
-            <a href="layanan.html#order" class="bg-blue-600/85 hover:bg-blue-600 border border-sky-300/30 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">
-              Pesan Desain &rarr;
-            </a>
           </div>
         </div>
       </div>
