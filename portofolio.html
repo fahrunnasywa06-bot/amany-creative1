@@ -262,7 +262,6 @@
   <button id="toTop" type="button" aria-label="Kembali ke atas" class="hidden-btn fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-950/25">&uarr;</button>
 
   <script>
-    // Data 14 karya sesuai file di repository (urutan #01 - #14)
     const KARYA = [
       { src: 'portofolio 01.png', harga: 35000 },
       { src: 'portofolio 02.png', harga: 40000 },
@@ -296,7 +295,6 @@
     const placeholder = (no) => `https://placehold.co/600x600/DBEAFE/1E3A8A?text=Portofolio+%23${no}`;
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-    // Favorit (aman jika storage tidak tersedia)
     let fav = {};
     try { fav = JSON.parse(localStorage.getItem('ac_porto_fav') || '{}'); } catch (e) {}
     const simpanFav = () => { try { localStorage.setItem('ac_porto_fav', JSON.stringify(fav)); } catch (e) {} };
@@ -311,7 +309,6 @@
       toastTimer = setTimeout(() => t.classList.add('hide-toast'), 2200);
     }
 
-    // ---- Background gerak geometris + gradasi ----
     const reelCanvas = document.getElementById('showreelCanvas');
     const reelCtx = reelCanvas ? reelCanvas.getContext('2d') : null;
     const bannerEl = document.getElementById('motionBanner');
@@ -369,7 +366,6 @@
       drawReel();
     }
 
-    // ---- Filter, urutan, render ----
     let filterAktif = 'semua';
     let tampil = KARYA.map((k) => k.id);
 
@@ -428,7 +424,6 @@
 
     document.getElementById('urut').addEventListener('change', renderGrid);
 
-    // ---- Efek miring 3D saat kursor bergerak (hanya perangkat dengan mouse) ----
     if (window.matchMedia('(hover: hover)').matches) {
       const grid = document.getElementById('grid');
       grid.addEventListener('mousemove', (e) => {
@@ -445,7 +440,6 @@
       });
     }
 
-    // ---- Strip berjalan ----
     document.getElementById('strip').innerHTML = [...KARYA, ...KARYA].map((k) =>
       `<button type="button" onclick="bukaDariStrip(${k.id})" class="shrink-0 w-24 h-24 rounded-2xl overflow-hidden border border-blue-100 bg-gradient-to-br from-blue-100 to-sky-100 hover:scale-105 transition">
         <img src="${esc(k.src)}" alt="${k.label}" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover">
@@ -456,7 +450,6 @@
       bukaLightbox(tampil.indexOf(id));
     }
 
-    // ---- Lightbox ----
     let lbPos = 0, lbIdx = 0, autoTimer = null, zoomed = false;
 
     function renderLbAksi() {
@@ -541,7 +534,6 @@
       img.classList.toggle('cursor-zoom-out', zoomed);
     }
 
-    // Geser jari (swipe) di layar sentuh
     let sentuhX = null;
     const stage = document.getElementById('lbStage');
     stage.addEventListener('touchstart', (e) => { sentuhX = e.touches[0].clientX; }, { passive: true });
@@ -562,7 +554,6 @@
     renderFilter();
     renderGrid();
 
-    // ---- Efek fly-in, angka berjalan, progress scroll ----
     const flyElements = document.querySelectorAll('.fly-in');
     if ('IntersectionObserver' in window) {
       flyElements.forEach((el) => el.classList.add('will-fly'));
