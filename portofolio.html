@@ -7,11 +7,16 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    @keyframes bgMove {
+      0% { background-position: 0px 0px; }
+      100% { background-position: 52px 52px; }
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #F4F8FC;
       background-image: radial-gradient(#BFDBFE 1px, transparent 1px);
       background-size: 26px 26px;
+      animation: bgMove 18s linear infinite;
     }
     .fly-in { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
     .fly-in.will-fly { opacity: 0; transform: translateY(24px); }
@@ -95,43 +100,6 @@
       <p class="fly-in delay-1 text-slate-600 text-sm sm:text-base">
         Klik gambar mana pun untuk melihat tampilan penuh.
       </p>
-    </section>
-
-    <!-- Gambar Unggulan Statis + Motion Reel (Kotak berjarak & gradasi biru) -->
-    <section class="fly-in rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 text-white p-6 sm:p-8 relative overflow-hidden border border-blue-200/30 shadow-lg">
-      <canvas id="showreelCanvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-45"></canvas>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-950/90 via-blue-900/70 to-sky-900/75"></div>
-
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-          <button type="button" onclick="bukaDariStrip(6)" class="group rounded-2xl overflow-hidden border border-white/20 bg-blue-900/70 text-left relative aspect-square">
-            <img src="portofolio 07.png" alt="Portofolio #07" onerror="this.onerror=null;this.src='https://placehold.co/500x500/DBEAFE/1E3A8A?text=Portofolio+%2307'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-            <span class="absolute bottom-2 left-2 bg-blue-950/85 text-sky-200 text-[10px] font-bold px-2.5 py-1 rounded-full">#07</span>
-          </button>
-          <button type="button" onclick="bukaDariStrip(1)" class="group rounded-2xl overflow-hidden border border-white/20 bg-blue-900/70 text-left relative aspect-square">
-            <img src="portofolio 02.png" alt="Portofolio #02" onerror="this.onerror=null;this.src='https://placehold.co/500x500/DBEAFE/1E3A8A?text=Portofolio+%2302'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-            <span class="absolute bottom-2 left-2 bg-blue-950/85 text-sky-200 text-[10px] font-bold px-2.5 py-1 rounded-full">#02</span>
-          </button>
-        </div>
-
-        <div class="lg:col-span-7 space-y-3">
-          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white/15 text-sky-200 px-3.5 py-1 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
-            <span>Sorotan Karya &amp; Motion Reel</span>
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-            Cuplikan Karya &amp; Gerak Visual
-          </h2>
-          <p class="text-sm text-blue-100/90 leading-relaxed">
-            Menampilkan gambar karya secara jelas sekaligus efek gerak halus dalam bingkai biru berjarak agar teks tetap kontras.
-          </p>
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button type="button" id="btnToggleShowreel" onclick="toggleShowreel()" class="bg-white hover:bg-sky-50 text-blue-950 text-xs font-bold px-5 py-2.5 rounded-full transition">
-              Jeda Motion Reel
-            </button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Strip karya berjalan (BARU) -->
@@ -307,60 +275,6 @@
       t.classList.remove('hide-toast');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.add('hide-toast'), 2200);
-    }
-
-    // ---- Motion reel gerak lambat berbasis canvas ----
-    const reelCanvas = document.getElementById('showreelCanvas');
-    const reelCtx = reelCanvas ? reelCanvas.getContext('2d') : null;
-    let reelAktif = true;
-    const shapes = Array.from({ length: 8 }, (_, i) => ({
-      x: (i + 1) * 110,
-      y: 35 + (i % 3) * 65,
-      w: 46 + (i % 3) * 16,
-      h: 30 + (i % 2) * 14,
-      vx: (i % 2 === 0 ? 1 : -1) * 0.28,
-      vy: (i % 3 === 0 ? 0.18 : -0.18)
-    }));
-
-    function resizeReel() {
-      if (!reelCanvas) return;
-      const rect = reelCanvas.parentElement.getBoundingClientRect();
-      reelCanvas.width = Math.max(1, Math.floor(rect.width));
-      reelCanvas.height = Math.max(1, Math.floor(rect.height));
-    }
-
-    function drawReel() {
-      if (!reelCtx || !reelCanvas) return;
-      reelCtx.clearRect(0, 0, reelCanvas.width, reelCanvas.height);
-      shapes.forEach((s) => {
-        if (reelAktif) {
-          s.x += s.vx;
-          s.y += s.vy;
-          if (s.x < -s.w) s.x = reelCanvas.width + 20;
-          if (s.x > reelCanvas.width + 20) s.x = -s.w;
-          if (s.y < -s.h) s.y = reelCanvas.height + 20;
-          if (s.y > reelCanvas.height + 20) s.y = -s.h;
-        }
-        reelCtx.fillStyle = 'rgba(125, 211, 252, 0.2)';
-        reelCtx.strokeStyle = 'rgba(224, 242, 254, 0.32)';
-        reelCtx.lineWidth = 1;
-        reelCtx.beginPath();
-        reelCtx.roundRect(s.x, s.y, s.w, s.h, 10);
-        reelCtx.fill();
-        reelCtx.stroke();
-      });
-      requestAnimationFrame(drawReel);
-    }
-
-    function toggleShowreel() {
-      reelAktif = !reelAktif;
-      document.getElementById('btnToggleShowreel').textContent = reelAktif ? 'Jeda Motion Reel' : 'Putar Motion Reel';
-    }
-
-    if (reelCanvas && reelCtx) {
-      resizeReel();
-      window.addEventListener('resize', resizeReel, { passive: true });
-      drawReel();
     }
 
     // ---- Filter, urutan, render ----
