@@ -39,8 +39,8 @@
       position: fixed;
       pointer-events: none;
       z-index: -10;
-      opacity: 0.28;
-      filter: blur(0.4px);
+      opacity: 0.35;
+      filter: blur(0.3px);
     }
     .bg-media-1 {
       top: 14%;
@@ -333,7 +333,6 @@
       toastTimer = setTimeout(() => t.classList.add('hide-toast'), 2200);
     }
 
-    // ---- Latar header: sketsa garis poster & infografis yang melayang pelan ----
     const reelCanvas = document.getElementById('showreelCanvas');
     const reelCtx = reelCanvas ? reelCanvas.getContext('2d') : null;
     const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -346,12 +345,12 @@
       if (reelCtx.roundRect) reelCtx.roundRect(x, y, w, h, r); else reelCtx.rect(x, y, w, h);
     }
     function garisLurus(x1, y1, x2, y2, tebal) {
-      reelCtx.lineWidth = tebal || 1.2;
+      reelCtx.lineWidth = tebal || 1.6;
       reelCtx.beginPath(); reelCtx.moveTo(x1, y1); reelCtx.lineTo(x2, y2); reelCtx.stroke();
-      reelCtx.lineWidth = 1.2;
+      reelCtx.lineWidth = 1.6;
     }
     function lingkaran(x, y, r) { reelCtx.beginPath(); reelCtx.arc(x, y, r, 0, Math.PI * 2); reelCtx.stroke(); }
-    function isiLalu(stroke) { reelCtx.fill(); reelCtx.stroke(); }
+    function isiLalu() { reelCtx.fill(); reelCtx.stroke(); }
 
     const SKETSA = {
       poster() {
@@ -359,7 +358,7 @@
         kotak(10, 10, 64, 44, 5); reelCtx.stroke();
         reelCtx.beginPath(); reelCtx.moveTo(10, 54); reelCtx.lineTo(30, 34); reelCtx.lineTo(42, 46); reelCtx.lineTo(54, 30); reelCtx.lineTo(74, 54); reelCtx.stroke();
         lingkaran(60, 22, 5);
-        garisLurus(10, 66, 60, 66, 2.6);
+        garisLurus(10, 66, 60, 66, 2.8);
         garisLurus(10, 78, 72, 78); garisLurus(10, 88, 56, 88);
         kotak(10, 98, 28, 8, 4); reelCtx.stroke();
       },
@@ -374,7 +373,7 @@
       donut() {
         kotak(0, 0, 110, 96, 8); isiLalu();
         lingkaran(36, 48, 24); lingkaran(36, 48, 14);
-        reelCtx.lineWidth = 3.6; reelCtx.beginPath(); reelCtx.arc(36, 48, 19, -Math.PI / 2, Math.PI * 0.7); reelCtx.stroke(); reelCtx.lineWidth = 1.2;
+        reelCtx.lineWidth = 3.8; reelCtx.beginPath(); reelCtx.arc(36, 48, 19, -Math.PI / 2, Math.PI * 0.7); reelCtx.stroke(); reelCtx.lineWidth = 1.6;
         [[30, 100], [48, 96], [66, 92]].forEach(([y, x]) => { lingkaran(70, y, 3); garisLurus(78, y, x, y); });
       },
       flow() {
@@ -402,7 +401,7 @@
         .filter(Boolean)
         .map((el) => {
           const r = el.getBoundingClientRect();
-          return { x0: r.left - c.left - 20, x1: r.right - c.left + 20, y0: r.top - c.top - 28, y1: r.bottom - c.top + 28 };
+          return { x0: r.left - c.left - 16, x1: r.right - c.left + 16, y0: r.top - c.top - 20, y1: r.bottom - c.top + 20 };
         });
     }
     function bentrokTeks(x, y, w, h) {
@@ -412,22 +411,22 @@
     function buatShapes() {
       hitungZona();
       const W = reelCanvas.width, H = reelCanvas.height;
-      const target = W < 640 ? 3 : 6;
+      const target = W < 640 ? 4 : 8;
       shapes = [];
-      for (let coba = 0; coba < target * 20 && shapes.length < target; coba++) {
-        const sc = 0.5 + Math.random() * 0.2;
+      for (let coba = 0; coba < target * 30 && shapes.length < target; coba++) {
+        const sc = 0.62 + Math.random() * 0.24;
         const w = 140 * sc, h = 115 * sc;
         if (W < w || H < h) continue;
         const x = Math.random() * (W - w), y = Math.random() * (H - h);
         if (bentrokTeks(x, y, w, h)) continue;
-        if (shapes.some((o) => x < o.x + o.w + 12 && x + w + 12 > o.x && y < o.y + o.h + 12 && y + h + 12 > o.y)) continue;
+        if (shapes.some((o) => x < o.x + o.w + 10 && x + w + 10 > o.x && y < o.y + o.h + 10 && y + h + 10 > o.y)) continue;
         shapes.push({
           tipe: URUTAN[shapes.length % URUTAN.length],
           x, y, w, h, sc,
-          vx: (Math.random() < 0.5 ? -1 : 1) * (0.12 + Math.random() * 0.12),
-          vy: (Math.random() < 0.5 ? -1 : 1) * (0.08 + Math.random() * 0.08),
+          vx: (Math.random() < 0.5 ? -1 : 1) * (0.14 + Math.random() * 0.14),
+          vy: (Math.random() < 0.5 ? -1 : 1) * (0.1 + Math.random() * 0.1),
           ph: Math.random() * Math.PI * 2,
-          rot: (Math.random() - 0.5) * 0.3
+          rot: (Math.random() - 0.5) * 0.25
         });
       }
     }
@@ -443,7 +442,7 @@
     function drawReel() {
       const W = reelCanvas.width, H = reelCanvas.height;
       reelCtx.clearRect(0, 0, W, H);
-      reelT += 0.02;
+      reelT += 0.025;
       shapes.forEach((s) => {
         if (!kurangiGerak) {
           let nx = s.x + s.vx;
@@ -458,9 +457,9 @@
         reelCtx.translate(s.x, s.y + by);
         reelCtx.rotate(s.rot + Math.sin(reelT * 0.6 + s.ph) * 0.03);
         reelCtx.scale(s.sc, s.sc);
-        reelCtx.strokeStyle = 'rgba(224, 242, 254, 0.4)';
-        reelCtx.fillStyle = 'rgba(186, 230, 253, 0.06)';
-        reelCtx.lineWidth = 1.2;
+        reelCtx.strokeStyle = 'rgba(224, 242, 254, 0.72)';
+        reelCtx.fillStyle = 'rgba(125, 211, 252, 0.16)';
+        reelCtx.lineWidth = 1.6;
         reelCtx.lineCap = 'round';
         reelCtx.lineJoin = 'round';
         SKETSA[s.tipe]();
@@ -476,7 +475,6 @@
       if (!kurangiGerak) drawReel();
     }
 
-    // ---- Filter, urutan, render ----
     let filterAktif = 'semua';
     let tampil = KARYA.map((k) => k.id);
 
@@ -535,7 +533,6 @@
 
     document.getElementById('urut').addEventListener('change', renderGrid);
 
-    // ---- Efek miring 3D saat kursor bergerak (hanya perangkat dengan mouse) ----
     if (window.matchMedia('(hover: hover)').matches) {
       const grid = document.getElementById('grid');
       grid.addEventListener('mousemove', (e) => {
@@ -552,7 +549,6 @@
       });
     }
 
-    // ---- Lightbox ----
     let lbPos = 0, lbIdx = 0, autoTimer = null, zoomed = false;
 
     function renderLbAksi() {
@@ -637,7 +633,6 @@
       img.classList.toggle('cursor-zoom-out', zoomed);
     }
 
-    // Geser jari (swipe) di layar sentuh
     let sentuhX = null;
     const stage = document.getElementById('lbStage');
     stage.addEventListener('touchstart', (e) => { sentuhX = e.touches[0].clientX; }, { passive: true });
@@ -658,7 +653,6 @@
     renderFilter();
     renderGrid();
 
-    // ---- Efek fly-in, angka berjalan, progress scroll ----
     const flyElements = document.querySelectorAll('.fly-in');
     if ('IntersectionObserver' in window) {
       flyElements.forEach((el) => el.classList.add('will-fly'));
