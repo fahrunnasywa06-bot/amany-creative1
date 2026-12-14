@@ -164,7 +164,7 @@
       </div>
 
       <div id="modalGambarWrap" class="mt-5 rounded-2xl overflow-hidden border border-blue-100 bg-gradient-to-br from-blue-100 to-sky-100 aspect-[16/9]">
-        <img id="modalGambar" src="" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover">
+        <img id="modalGambar" src="" alt="" class="w-full h-full object-cover">
       </div>
 
       <!-- Aksi artikel -->
@@ -319,6 +319,7 @@
       }
     ];
     const KATEGORI = ['Semua', 'Media Sosial', 'Brand & Logo', 'Poster', 'Infografis', 'Brand Kit'];
+    const fallbackGambar = (teks) => `https://placehold.co/800x450/DBEAFE/1E3A8A?text=${encodeURIComponent(teks)}`;
 
     // ---- Penyimpanan suka & simpan (aman jika storage tidak tersedia) ----
     let suka = {}, simpan = {};
@@ -372,7 +373,7 @@
         <article onclick="bukaArtikel(${i})" style="animation-delay:${n * 70}ms" class="card-in blue-card group cursor-pointer bg-white border border-blue-100 rounded-3xl overflow-hidden flex flex-col justify-between">
           <div>
             <div class="aspect-[16/9] w-full bg-gradient-to-br from-blue-100 to-sky-100 overflow-hidden border-b border-blue-100">
-              <img src="${esc(encodeURI(a.gambar))}" alt="${esc(a.alt)}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img src="${esc(encodeURI(a.gambar))}" alt="${esc(a.alt)}" onerror="this.onerror=null;this.src='${esc(fallbackGambar(a.kat))}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
             <div class="p-6 sm:p-7">
               <div class="flex items-center justify-between gap-2 mb-3">
@@ -433,7 +434,7 @@
       document.getElementById('modalJudul').textContent = item.judul;
 
       const imgEl = document.getElementById('modalGambar');
-      imgEl.style.display = '';
+      imgEl.onerror = function () { this.onerror = null; this.src = fallbackGambar(item.kat); };
       imgEl.src = encodeURI(item.gambar);
       imgEl.alt = item.judul;
 
