@@ -11,12 +11,22 @@
       0% { background-position: 0px 0px; }
       100% { background-position: 52px 52px; }
     }
+    @keyframes bannerGradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #F4F8FC;
       background-image: radial-gradient(#BFDBFE 1px, transparent 1px);
       background-size: 26px 26px;
       animation: bgMove 18s linear infinite;
+    }
+    .motion-banner-bg {
+      background: linear-gradient(125deg, #091e42, #1d4ed8, #0284c7, #1e3a8a);
+      background-size: 260% 260%;
+      animation: bannerGradientMove 12s ease infinite;
     }
     .fly-in { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
     .fly-in.will-fly { opacity: 0; transform: translateY(24px); }
@@ -102,12 +112,36 @@
       </p>
     </section>
 
-    <!-- Strip karya berjalan (BARU) -->
+    <!-- Banner Background Gerak (tanpa gambar portofolio) -->
+    <section id="motionBanner" class="fly-in motion-banner-bg rounded-3xl text-white p-6 sm:p-8 relative overflow-hidden border border-blue-200/30 shadow-lg">
+      <canvas id="showreelCanvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-50"></canvas>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-950/75 via-blue-900/45 to-sky-900/55"></div>
+
+      <div class="relative z-10 max-w-2xl space-y-3">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white/15 text-sky-200 px-3.5 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
+          <span>Sorotan Karya &amp; Gerak Latar</span>
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          Cuplikan Karya &amp; Gerak Visual
+        </h2>
+        <p class="text-sm text-blue-100/90 leading-relaxed">
+          Menampilkan efek latar gradasi dan bentuk geometris yang bergerak halus dalam bingkai biru agar tampilan tetap bersih dan teks mudah dibaca.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <button type="button" id="btnToggleShowreel" onclick="toggleShowreel()" class="bg-white hover:bg-sky-50 text-blue-950 text-xs font-bold px-5 py-2.5 rounded-full transition">
+            Jeda Gerak Background
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strip karya berjalan -->
     <div class="fly-in overflow-hidden bg-white/85 backdrop-blur border border-blue-100 rounded-3xl py-3 shadow-sm">
       <div id="strip" class="marquee-track items-center gap-3 px-3"></div>
     </div>
 
-    <!-- Kontrol: filter harga, urutan, favorit (BARU) -->
+    <!-- Kontrol: filter harga, urutan, favorit -->
     <section class="space-y-4">
       <div id="filterBar" class="flex flex-wrap justify-center gap-2"></div>
       <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
@@ -132,7 +166,7 @@
       </div>
     </section>
 
-    <!-- Ajakan akhir (BARU) -->
+    <!-- Ajakan akhir -->
     <section class="fly-in rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 text-white px-7 py-9 text-center relative overflow-hidden">
       <div class="pointer-events-none absolute -top-20 -left-16 w-64 h-64 rounded-full bg-sky-400/20 blur-3xl"></div>
       <h2 class="relative text-2xl font-extrabold">Suka Salah Satu Gayanya?</h2>
@@ -275,6 +309,64 @@
       t.classList.remove('hide-toast');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.add('hide-toast'), 2200);
+    }
+
+    // ---- Background gerak geometris + gradasi ----
+    const reelCanvas = document.getElementById('showreelCanvas');
+    const reelCtx = reelCanvas ? reelCanvas.getContext('2d') : null;
+    const bannerEl = document.getElementById('motionBanner');
+    let reelAktif = true;
+    const shapes = Array.from({ length: 10 }, (_, i) => ({
+      x: (i + 1) * 95,
+      y: 25 + (i % 3) * 58,
+      w: 44 + (i % 3) * 18,
+      h: 28 + (i % 2) * 16,
+      vx: (i % 2 === 0 ? 1 : -1) * 0.3,
+      vy: (i % 3 === 0 ? 0.2 : -0.2)
+    }));
+
+    function resizeReel() {
+      if (!reelCanvas) return;
+      const rect = reelCanvas.parentElement.getBoundingClientRect();
+      reelCanvas.width = Math.max(1, Math.floor(rect.width));
+      reelCanvas.height = Math.max(1, Math.floor(rect.height));
+    }
+
+    function drawReel() {
+      if (!reelCtx || !reelCanvas) return;
+      reelCtx.clearRect(0, 0, reelCanvas.width, reelCanvas.height);
+      shapes.forEach((s) => {
+        if (reelAktif) {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.x < -s.w) s.x = reelCanvas.width + 20;
+          if (s.x > reelCanvas.width + 20) s.x = -s.w;
+          if (s.y < -s.h) s.y = reelCanvas.height + 20;
+          if (s.y > reelCanvas.height + 20) s.y = -s.h;
+        }
+        reelCtx.fillStyle = 'rgba(186, 230, 253, 0.16)';
+        reelCtx.strokeStyle = 'rgba(224, 242, 254, 0.28)';
+        reelCtx.lineWidth = 1;
+        reelCtx.beginPath();
+        reelCtx.roundRect(s.x, s.y, s.w, s.h, 12);
+        reelCtx.fill();
+        reelCtx.stroke();
+      });
+      requestAnimationFrame(drawReel);
+    }
+
+    function toggleShowreel() {
+      reelAktif = !reelAktif;
+      if (bannerEl) {
+        bannerEl.style.animationPlayState = reelAktif ? 'running' : 'paused';
+      }
+      document.getElementById('btnToggleShowreel').textContent = reelAktif ? 'Jeda Gerak Background' : 'Putar Gerak Background';
+    }
+
+    if (reelCanvas && reelCtx) {
+      resizeReel();
+      window.addEventListener('resize', resizeReel, { passive: true });
+      drawReel();
     }
 
     // ---- Filter, urutan, render ----
