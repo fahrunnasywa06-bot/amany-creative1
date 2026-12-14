@@ -16,6 +16,18 @@
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
+    @keyframes floatY {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(18px, -22px); }
+    }
+    @keyframes pageMediaFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+      50% { transform: translate3d(16px, -24px, 0) rotate(2deg); }
+    }
+    @keyframes pageMediaFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(4deg); }
+      50% { transform: translate3d(-18px, -20px, 0) rotate(-2deg); }
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #F4F8FC;
@@ -23,26 +35,46 @@
       background-size: 26px 26px;
       animation: bgMove 18s linear infinite;
     }
+    .bg-floating-media {
+      position: fixed;
+      pointer-events: none;
+      z-index: -10;
+      opacity: 0.28;
+      filter: blur(0.4px);
+    }
+    .bg-media-1 {
+      top: 14%;
+      left: 3%;
+      width: 220px;
+      height: 150px;
+      animation: pageMediaFloatA 13s ease-in-out infinite;
+    }
+    .bg-media-2 {
+      bottom: 14%;
+      right: 3%;
+      width: 240px;
+      height: 160px;
+      animation: pageMediaFloatB 15s ease-in-out infinite;
+    }
     .motion-banner-bg {
       background: linear-gradient(125deg, #091e42, #1d4ed8, #0284c7, #1e3a8a);
       background-size: 260% 260%;
       animation: bannerGradientMove 12s ease infinite;
     }
+    .orb-float-a { animation: floatY 9s ease-in-out infinite; }
+    .orb-float-b { animation: floatY 12s ease-in-out infinite reverse; }
+
     .fly-in { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
     .fly-in.will-fly { opacity: 0; transform: translateY(24px); }
     .fly-in.is-visible { opacity: 1; transform: translateY(0); }
     .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
 
     .blue-card { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease; }
     .blue-card:hover { transform: translateY(-5px); box-shadow: 0 20px 38px -16px rgba(29, 78, 216, 0.16); }
 
     @keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
     .card-in { animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    @keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
-    .marquee-track { display: flex; width: max-content; animation: marqueeScroll 40s linear infinite; }
-    .marquee-track:hover { animation-play-state: paused; }
-    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }
-    .pop { animation: pop 0.3s ease; }
 
     .tilt-wrap { transition: transform 0.15s ease-out; will-change: transform; }
     .zoom-img { transition: transform 0.35s ease; }
@@ -59,6 +91,20 @@
 
   <!-- Progress bar scroll -->
   <div class="fixed top-0 left-0 right-0 h-1 z-[60]"><div id="scrollBar" class="h-full bg-gradient-to-r from-blue-600 to-sky-400"></div></div>
+
+  <!-- Gambar ilustrasi latar belakang melayang (bukan gambar asli portofolio) -->
+  <img
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'%3E%3Crect x='8' y='8' width='224' height='144' rx='22' fill='%23DBEAFE' fill-opacity='0.65' stroke='%2393C5FD' stroke-width='2'/%3E%3Ccircle cx='68' cy='78' r='32' fill='%2360A5FA' fill-opacity='0.35'/%3E%3Crect x='116' y='52' width='84' height='14' rx='7' fill='%233B82F6' fill-opacity='0.3'/%3E%3Crect x='116' y='78' width='62' height='12' rx='6' fill='%2360A5FA' fill-opacity='0.3'/%3E%3Crect x='116' y='100' width='46' height='12' rx='6' fill='%2393C5FD' fill-opacity='0.45'/%3E%3C/svg%3E"
+    alt=""
+    aria-hidden="true"
+    class="bg-floating-media bg-media-1 rounded-3xl"
+  >
+  <img
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='170' viewBox='0 0 260 170'%3E%3Crect x='10' y='10' width='240' height='150' rx='24' fill='%23E0F2FE' fill-opacity='0.7' stroke='%237DD3FC' stroke-width='2'/%3E%3Cpath d='M28 124 L86 74 L134 108 L192 52 L232 88' fill='none' stroke='%232563EB' stroke-opacity='0.35' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='192' cy='52' r='10' fill='%2338BDF8' fill-opacity='0.45'/%3E%3C/svg%3E"
+    alt=""
+    aria-hidden="true"
+    class="bg-floating-media bg-media-2 rounded-3xl"
+  >
 
   <!-- Aksen Cahaya Biru Lembut -->
   <div class="pointer-events-none fixed -top-32 -left-32 w-96 h-96 bg-blue-300/35 rounded-full blur-3xl -z-10"></div>
@@ -98,48 +144,26 @@
   <!-- MAIN CONTENT -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 space-y-10">
 
-    <!-- Judul Portofolio -->
-    <section class="text-center max-w-2xl mx-auto">
-      <div class="fly-in inline-flex items-center gap-2 bg-white border border-blue-200/80 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-800 shadow-sm mb-4">
-        <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-        <span><span data-count="14">0</span> Karya Pilihan</span>
-      </div>
-      <h1 class="fly-in text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
-        Portofolio
-      </h1>
-      <p class="fly-in delay-1 text-slate-600 text-sm sm:text-base">
-        Klik gambar mana pun untuk melihat tampilan penuh.
-      </p>
-    </section>
+    <!-- HEADER: latar biru dengan bentuk melayang + judul Portofolio di atasnya -->
+    <section id="motionBanner" class="fly-in motion-banner-bg relative overflow-hidden rounded-[2rem] text-white text-center px-6 py-14 sm:py-20 border border-blue-200/30 shadow-lg">
+      <canvas id="showreelCanvas" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+      <div class="orb-float-a pointer-events-none absolute -top-16 -left-10 w-64 h-64 rounded-full bg-sky-400/25 blur-3xl"></div>
+      <div class="orb-float-b pointer-events-none absolute -bottom-20 -right-10 w-72 h-72 rounded-full bg-blue-300/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-blue-950/35 via-transparent to-blue-950/45"></div>
 
-    <!-- Banner Background Gerak (tanpa gambar portofolio) -->
-    <section id="motionBanner" class="fly-in motion-banner-bg rounded-3xl text-white p-6 sm:p-8 relative overflow-hidden border border-blue-200/30 shadow-lg">
-      <canvas id="showreelCanvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-50"></canvas>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-950/75 via-blue-900/45 to-sky-900/55"></div>
-
-      <div class="relative z-10 max-w-2xl space-y-3">
-        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white/15 text-sky-200 px-3.5 py-1 rounded-full">
+      <div class="relative z-10 max-w-2xl mx-auto">
+        <div class="fly-in inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-100 mb-4">
           <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
-          <span>Sorotan Karya &amp; Gerak Latar</span>
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-          Cuplikan Karya &amp; Gerak Visual
-        </h2>
-        <p class="text-sm text-blue-100/90 leading-relaxed">
-          Menampilkan efek latar gradasi dan bentuk geometris yang bergerak halus dalam bingkai biru agar tampilan tetap bersih dan teks mudah dibaca.
-        </p>
-        <div class="pt-2 flex flex-wrap items-center gap-3">
-          <button type="button" id="btnToggleShowreel" onclick="toggleShowreel()" class="bg-white hover:bg-sky-50 text-blue-950 text-xs font-bold px-5 py-2.5 rounded-full transition">
-            Jeda Gerak Background
-          </button>
+          <span><span data-count="14">0</span> Karya Pilihan</span>
         </div>
+        <h1 class="fly-in delay-1 text-5xl sm:text-6xl font-extrabold tracking-tight text-white mb-3">
+          Portofolio
+        </h1>
+        <p class="fly-in delay-2 text-blue-100/90 text-sm sm:text-base">
+          Klik gambar mana pun untuk melihat tampilan penuh.
+        </p>
       </div>
     </section>
-
-    <!-- Strip karya berjalan -->
-    <div class="fly-in overflow-hidden bg-white/85 backdrop-blur border border-blue-100 rounded-3xl py-3 shadow-sm">
-      <div id="strip" class="marquee-track items-center gap-3 px-3"></div>
-    </div>
 
     <!-- Kontrol: filter harga, urutan, favorit -->
     <section class="space-y-4">
@@ -309,63 +333,150 @@
       toastTimer = setTimeout(() => t.classList.add('hide-toast'), 2200);
     }
 
+    // ---- Latar header: sketsa garis poster & infografis yang melayang pelan ----
     const reelCanvas = document.getElementById('showreelCanvas');
     const reelCtx = reelCanvas ? reelCanvas.getContext('2d') : null;
-    const bannerEl = document.getElementById('motionBanner');
-    let reelAktif = true;
-    const shapes = Array.from({ length: 10 }, (_, i) => ({
-      x: (i + 1) * 95,
-      y: 25 + (i % 3) * 58,
-      w: 44 + (i % 3) * 18,
-      h: 28 + (i % 2) * 16,
-      vx: (i % 2 === 0 ? 1 : -1) * 0.3,
-      vy: (i % 3 === 0 ? 0.2 : -0.2)
-    }));
+    const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const URUTAN = ['poster', 'chart', 'donut', 'flow', 'wire', 'poster', 'chart'];
+    let shapes = [];
+    let reelT = 0;
+
+    function kotak(x, y, w, h, r) {
+      reelCtx.beginPath();
+      if (reelCtx.roundRect) reelCtx.roundRect(x, y, w, h, r); else reelCtx.rect(x, y, w, h);
+    }
+    function garisLurus(x1, y1, x2, y2, tebal) {
+      reelCtx.lineWidth = tebal || 1.2;
+      reelCtx.beginPath(); reelCtx.moveTo(x1, y1); reelCtx.lineTo(x2, y2); reelCtx.stroke();
+      reelCtx.lineWidth = 1.2;
+    }
+    function lingkaran(x, y, r) { reelCtx.beginPath(); reelCtx.arc(x, y, r, 0, Math.PI * 2); reelCtx.stroke(); }
+    function isiLalu(stroke) { reelCtx.fill(); reelCtx.stroke(); }
+
+    const SKETSA = {
+      poster() {
+        kotak(0, 0, 84, 112, 8); isiLalu();
+        kotak(10, 10, 64, 44, 5); reelCtx.stroke();
+        reelCtx.beginPath(); reelCtx.moveTo(10, 54); reelCtx.lineTo(30, 34); reelCtx.lineTo(42, 46); reelCtx.lineTo(54, 30); reelCtx.lineTo(74, 54); reelCtx.stroke();
+        lingkaran(60, 22, 5);
+        garisLurus(10, 66, 60, 66, 2.6);
+        garisLurus(10, 78, 72, 78); garisLurus(10, 88, 56, 88);
+        kotak(10, 98, 28, 8, 4); reelCtx.stroke();
+      },
+      chart() {
+        kotak(0, 0, 120, 88, 8); isiLalu();
+        reelCtx.beginPath(); reelCtx.moveTo(14, 14); reelCtx.lineTo(14, 72); reelCtx.lineTo(106, 72); reelCtx.stroke();
+        [[24, 22], [44, 38], [64, 28], [84, 46]].forEach(([x, h]) => { kotak(x, 72 - h, 12, h, 2); reelCtx.stroke(); });
+        reelCtx.setLineDash([3, 4]);
+        reelCtx.beginPath(); reelCtx.moveTo(30, 44); reelCtx.lineTo(50, 28); reelCtx.lineTo(70, 38); reelCtx.lineTo(92, 18); reelCtx.stroke();
+        reelCtx.setLineDash([]);
+      },
+      donut() {
+        kotak(0, 0, 110, 96, 8); isiLalu();
+        lingkaran(36, 48, 24); lingkaran(36, 48, 14);
+        reelCtx.lineWidth = 3.6; reelCtx.beginPath(); reelCtx.arc(36, 48, 19, -Math.PI / 2, Math.PI * 0.7); reelCtx.stroke(); reelCtx.lineWidth = 1.2;
+        [[30, 100], [48, 96], [66, 92]].forEach(([y, x]) => { lingkaran(70, y, 3); garisLurus(78, y, x, y); });
+      },
+      flow() {
+        const n = [[14, 50], [70, 20], [70, 80], [126, 50]];
+        n.forEach(([x, y]) => lingkaran(x, y, 10));
+        garisLurus(23, 46, 61, 24); garisLurus(23, 54, 61, 76);
+        garisLurus(79, 24, 117, 46); garisLurus(79, 76, 117, 54);
+        reelCtx.setLineDash([3, 4]); garisLurus(70, 31, 70, 69); reelCtx.setLineDash([]);
+        garisLurus(110, 38, 117, 46); garisLurus(110, 56, 117, 54);
+      },
+      wire() {
+        kotak(0, 0, 120, 92, 8); isiLalu();
+        kotak(8, 8, 104, 12, 3); reelCtx.stroke();
+        kotak(8, 28, 48, 56, 4); reelCtx.stroke();
+        garisLurus(66, 34, 110, 34); garisLurus(66, 46, 104, 46); garisLurus(66, 58, 110, 58);
+        kotak(66, 68, 30, 12, 6); reelCtx.stroke();
+      }
+    };
+
+    let zonaTeks = [];
+    function hitungZona() {
+      const c = reelCanvas.getBoundingClientRect();
+      zonaTeks = ['#motionBanner .inline-flex', '#motionBanner h1', '#motionBanner p']
+        .map((q) => document.querySelector(q))
+        .filter(Boolean)
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return { x0: r.left - c.left - 20, x1: r.right - c.left + 20, y0: r.top - c.top - 28, y1: r.bottom - c.top + 28 };
+        });
+    }
+    function bentrokTeks(x, y, w, h) {
+      return zonaTeks.some((z) => x < z.x1 && x + w > z.x0 && y < z.y1 && y + h > z.y0);
+    }
+
+    function buatShapes() {
+      hitungZona();
+      const W = reelCanvas.width, H = reelCanvas.height;
+      const target = W < 640 ? 3 : 6;
+      shapes = [];
+      for (let coba = 0; coba < target * 20 && shapes.length < target; coba++) {
+        const sc = 0.5 + Math.random() * 0.2;
+        const w = 140 * sc, h = 115 * sc;
+        if (W < w || H < h) continue;
+        const x = Math.random() * (W - w), y = Math.random() * (H - h);
+        if (bentrokTeks(x, y, w, h)) continue;
+        if (shapes.some((o) => x < o.x + o.w + 12 && x + w + 12 > o.x && y < o.y + o.h + 12 && y + h + 12 > o.y)) continue;
+        shapes.push({
+          tipe: URUTAN[shapes.length % URUTAN.length],
+          x, y, w, h, sc,
+          vx: (Math.random() < 0.5 ? -1 : 1) * (0.12 + Math.random() * 0.12),
+          vy: (Math.random() < 0.5 ? -1 : 1) * (0.08 + Math.random() * 0.08),
+          ph: Math.random() * Math.PI * 2,
+          rot: (Math.random() - 0.5) * 0.3
+        });
+      }
+    }
 
     function resizeReel() {
-      if (!reelCanvas) return;
       const rect = reelCanvas.parentElement.getBoundingClientRect();
       reelCanvas.width = Math.max(1, Math.floor(rect.width));
       reelCanvas.height = Math.max(1, Math.floor(rect.height));
+      buatShapes();
+      if (kurangiGerak) drawReel();
     }
 
     function drawReel() {
-      if (!reelCtx || !reelCanvas) return;
-      reelCtx.clearRect(0, 0, reelCanvas.width, reelCanvas.height);
+      const W = reelCanvas.width, H = reelCanvas.height;
+      reelCtx.clearRect(0, 0, W, H);
+      reelT += 0.02;
       shapes.forEach((s) => {
-        if (reelAktif) {
-          s.x += s.vx;
-          s.y += s.vy;
-          if (s.x < -s.w) s.x = reelCanvas.width + 20;
-          if (s.x > reelCanvas.width + 20) s.x = -s.w;
-          if (s.y < -s.h) s.y = reelCanvas.height + 20;
-          if (s.y > reelCanvas.height + 20) s.y = -s.h;
+        if (!kurangiGerak) {
+          let nx = s.x + s.vx;
+          if (nx < 0 || nx + s.w > W || bentrokTeks(nx, s.y, s.w, s.h)) { s.vx *= -1; nx = s.x; }
+          s.x = nx;
+          let ny = s.y + s.vy;
+          if (ny < 0 || ny + s.h > H || bentrokTeks(s.x, ny, s.w, s.h)) { s.vy *= -1; ny = s.y; }
+          s.y = ny;
         }
-        reelCtx.fillStyle = 'rgba(186, 230, 253, 0.16)';
-        reelCtx.strokeStyle = 'rgba(224, 242, 254, 0.28)';
-        reelCtx.lineWidth = 1;
-        reelCtx.beginPath();
-        reelCtx.roundRect(s.x, s.y, s.w, s.h, 12);
-        reelCtx.fill();
-        reelCtx.stroke();
+        const by = Math.sin(reelT + s.ph) * 6;
+        reelCtx.save();
+        reelCtx.translate(s.x, s.y + by);
+        reelCtx.rotate(s.rot + Math.sin(reelT * 0.6 + s.ph) * 0.03);
+        reelCtx.scale(s.sc, s.sc);
+        reelCtx.strokeStyle = 'rgba(224, 242, 254, 0.4)';
+        reelCtx.fillStyle = 'rgba(186, 230, 253, 0.06)';
+        reelCtx.lineWidth = 1.2;
+        reelCtx.lineCap = 'round';
+        reelCtx.lineJoin = 'round';
+        SKETSA[s.tipe]();
+        reelCtx.restore();
       });
-      requestAnimationFrame(drawReel);
-    }
-
-    function toggleShowreel() {
-      reelAktif = !reelAktif;
-      if (bannerEl) {
-        bannerEl.style.animationPlayState = reelAktif ? 'running' : 'paused';
-      }
-      document.getElementById('btnToggleShowreel').textContent = reelAktif ? 'Jeda Gerak Background' : 'Putar Gerak Background';
+      if (!kurangiGerak) requestAnimationFrame(drawReel);
     }
 
     if (reelCanvas && reelCtx) {
       resizeReel();
       window.addEventListener('resize', resizeReel, { passive: true });
-      drawReel();
+      window.addEventListener('load', resizeReel);
+      if (!kurangiGerak) drawReel();
     }
 
+    // ---- Filter, urutan, render ----
     let filterAktif = 'semua';
     let tampil = KARYA.map((k) => k.id);
 
@@ -424,6 +535,7 @@
 
     document.getElementById('urut').addEventListener('change', renderGrid);
 
+    // ---- Efek miring 3D saat kursor bergerak (hanya perangkat dengan mouse) ----
     if (window.matchMedia('(hover: hover)').matches) {
       const grid = document.getElementById('grid');
       grid.addEventListener('mousemove', (e) => {
@@ -440,16 +552,7 @@
       });
     }
 
-    document.getElementById('strip').innerHTML = [...KARYA, ...KARYA].map((k) =>
-      `<button type="button" onclick="bukaDariStrip(${k.id})" class="shrink-0 w-24 h-24 rounded-2xl overflow-hidden border border-blue-100 bg-gradient-to-br from-blue-100 to-sky-100 hover:scale-105 transition">
-        <img src="${esc(k.src)}" alt="${k.label}" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover">
-      </button>`).join('');
-
-    function bukaDariStrip(id) {
-      if (!tampil.includes(id)) { filterAktif = 'semua'; renderFilter(); renderGrid(); }
-      bukaLightbox(tampil.indexOf(id));
-    }
-
+    // ---- Lightbox ----
     let lbPos = 0, lbIdx = 0, autoTimer = null, zoomed = false;
 
     function renderLbAksi() {
@@ -534,6 +637,7 @@
       img.classList.toggle('cursor-zoom-out', zoomed);
     }
 
+    // Geser jari (swipe) di layar sentuh
     let sentuhX = null;
     const stage = document.getElementById('lbStage');
     stage.addEventListener('touchstart', (e) => { sentuhX = e.touches[0].clientX; }, { passive: true });
@@ -554,6 +658,7 @@
     renderFilter();
     renderGrid();
 
+    // ---- Efek fly-in, angka berjalan, progress scroll ----
     const flyElements = document.querySelectorAll('.fly-in');
     if ('IntersectionObserver' in window) {
       flyElements.forEach((el) => el.classList.add('will-fly'));
