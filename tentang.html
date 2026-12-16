@@ -266,7 +266,7 @@
           <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-3.5 py-1 rounded-full">Kontak &amp; Komplain</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">Sampaikan Pesan, Pertanyaan, atau Komplain</h2>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Lengkapi identitas pengguna, email, nomor kontak, tanggal, serta isian komplain atau pesan. Setelah diisi, klik Kirim WA untuk mengirim ringkasan ke WhatsApp Amany Creative.
+            Lengkapi identitas pengguna, email, nomor kontak, tanggal, lampiran foto bila ada, serta isian komplain, pertanyaan, atau pesan lainnya. Setelah diisi, klik Kirim WA untuk mengirim ringkasan ke WhatsApp Amany Creative.
           </p>
           <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-4 space-y-2 text-xs text-slate-700">
             <div class="font-bold text-blue-900">Saluran Resmi Amany Creative</div>
@@ -302,15 +302,31 @@
           <div>
             <label for="kontakJenis" class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Keperluan</label>
             <select id="kontakJenis" class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500">
-              <option value="Komplain / Kendala Pesanan">Komplain / Kendala Pesanan</option>
-              <option value="Pertanyaan & Konsultasi">Pertanyaan &amp; Konsultasi</option>
-              <option value="Revisi / Konfirmasi File">Revisi / Konfirmasi File</option>
+              <option value="Sampaikan Pesan">Sampaikan Pesan</option>
+              <option value="Pertanyaan">Pertanyaan</option>
+              <option value="Komplain">Komplain</option>
+              <option value="Pesan Lainnya">Pesan Lainnya</option>
             </select>
           </div>
 
           <div>
-            <label for="kontakKomplain" class="block text-xs font-bold text-slate-700 mb-1.5">Isian Komplain / Pesan</label>
-            <textarea id="kontakKomplain" rows="4" required placeholder="Tuliskan detail komplain, kendala, atau pesan Anda secara jelas..." class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+            <label for="kontakFoto" class="block text-xs font-bold text-slate-700 mb-1.5">Lampiran Foto (Opsional)</label>
+            <div class="flex flex-wrap items-center gap-3">
+              <input id="kontakFoto" type="file" accept="image/*" onchange="tanganiFotoKontak(event)" class="block w-full sm:w-auto flex-1 rounded-2xl border border-blue-100 bg-blue-50/30 px-3.5 py-2.5 text-xs text-slate-700 file:mr-3 file:rounded-full file:border-0 file:bg-blue-700 file:px-4 file:py-1.5 file:text-xs file:font-bold file:text-white hover:file:bg-blue-800 focus:bg-white focus:outline-none focus:border-blue-500">
+              <button type="button" id="btnHapusFoto" onclick="hapusFotoKontak()" class="hidden rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold px-4 py-2 transition">Hapus Foto</button>
+            </div>
+            <div id="wrapPreviewFoto" class="hidden mt-3 flex items-center gap-3 bg-blue-50/60 border border-blue-100 rounded-2xl p-2.5">
+              <img id="previewFotoKontak" src="" alt="Pratinjau lampiran foto" class="w-16 h-16 rounded-xl object-cover border border-blue-200 bg-white shrink-0">
+              <div class="text-xs text-slate-600 min-w-0">
+                <div id="namaFileFoto" class="font-bold text-slate-800 truncate"></div>
+                <div id="ukuranFileFoto" class="text-[11px] text-slate-500"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="kontakKomplain" class="block text-xs font-bold text-slate-700 mb-1.5">Isian Pesan / Pertanyaan / Komplain</label>
+            <textarea id="kontakKomplain" rows="4" required placeholder="Tuliskan pesan, pertanyaan, komplain, atau keperluan lainnya secara jelas..." class="w-full rounded-2xl border border-blue-100 bg-blue-50/30 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -318,6 +334,9 @@
               <span>Kirim WA</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
+            <button type="button" onclick="bagikanDenganFotoWA()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full transition">
+              Kirim + Foto
+            </button>
             <button type="button" onclick="salinPesanKontak()" class="bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs sm:text-sm font-bold px-5 py-3 rounded-full transition">
               Salin Teks
             </button>
@@ -440,10 +459,47 @@
     pilihLangkah(0);
     alurTimer = setInterval(() => pilihLangkah((alurIdx + 1) % alurData.length), 3500);
 
-    // 3. Formulir kontak & komplain ke WhatsApp
+    // 3. Formulir kontak, pertanyaan, komplain & lampiran foto ke WhatsApp
     const inputTgl = document.getElementById('kontakTanggal');
     if (inputTgl && !inputTgl.value) {
       inputTgl.value = new Date().toISOString().split('T')[0];
+    }
+
+    let fileFotoTerpilih = null;
+    let previewUrlAktif = '';
+
+    function tanganiFotoKontak(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        hapusFotoKontak();
+        return;
+      }
+      if (previewUrlAktif) URL.revokeObjectURL(previewUrlAktif);
+      fileFotoTerpilih = file;
+      previewUrlAktif = URL.createObjectURL(file);
+
+      document.getElementById('previewFotoKontak').src = previewUrlAktif;
+      document.getElementById('namaFileFoto').textContent = file.name;
+      document.getElementById('ukuranFileFoto').textContent = (file.size / 1024).toFixed(1) + ' KB';
+      document.getElementById('wrapPreviewFoto').classList.remove('hidden');
+      document.getElementById('btnHapusFoto').classList.remove('hidden');
+      perbaruiHrefWA();
+    }
+
+    function hapusFotoKontak() {
+      const inputFoto = document.getElementById('kontakFoto');
+      if (inputFoto) inputFoto.value = '';
+      if (previewUrlAktif) {
+        URL.revokeObjectURL(previewUrlAktif);
+        previewUrlAktif = '';
+      }
+      fileFotoTerpilih = null;
+      document.getElementById('previewFotoKontak').src = '';
+      document.getElementById('namaFileFoto').textContent = '';
+      document.getElementById('ukuranFileFoto').textContent = '';
+      document.getElementById('wrapPreviewFoto').classList.add('hidden');
+      document.getElementById('btnHapusFoto').classList.add('hidden');
+      perbaruiHrefWA();
     }
 
     function susunPesanKontak() {
@@ -453,6 +509,7 @@
       const tanggal = document.getElementById('kontakTanggal').value || '-';
       const jenis = document.getElementById('kontakJenis').value;
       const komplain = document.getElementById('kontakKomplain').value.trim() || '-';
+      const infoFoto = fileFotoTerpilih ? `${fileFotoTerpilih.name} (foto terlampir)` : 'Tidak ada';
 
       return [
         `Halo Amany Creative, berikut form *${jenis}*:`,
@@ -460,7 +517,8 @@
         `Nama: ${nama}`,
         `Email: ${email}`,
         `Kontak/WA: ${kontak}`,
-        `Isi Komplain/Pesan: ${komplain}`
+        `Lampiran Foto: ${infoFoto}`,
+        `Isi Pesan/Pertanyaan/Komplain: ${komplain}`
       ].join('\n');
     }
 
@@ -480,13 +538,46 @@
         return;
       }
       perbaruiHrefWA();
-      document.getElementById('statusKontak').textContent = 'Membuka WhatsApp (6285647389408) dengan isi form...';
+      document.getElementById('statusKontak').textContent = fileFotoTerpilih
+        ? `Membuka WhatsApp (6285647389408)... Jangan lupa kirim/lampirkan foto "${fileFotoTerpilih.name}" di chat WA.`
+        : 'Membuka WhatsApp (6285647389408) dengan isi form...';
     }
 
     function kirimKontakWA(e) {
       e.preventDefault();
       const url = perbaruiHrefWA();
-      document.getElementById('statusKontak').textContent = 'Pesan siap dikirim ke WhatsApp (6285647389408).';
+      document.getElementById('statusKontak').textContent = fileFotoTerpilih
+        ? `Pesan siap di WhatsApp (6285647389408). Silakan kirim foto "${fileFotoTerpilih.name}" di chat.`
+        : 'Pesan siap dikirim ke WhatsApp (6285647389408).';
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    async function bagikanDenganFotoWA() {
+      const form = document.getElementById('formKontak');
+      if (form && !form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const teks = susunPesanKontak();
+      const url = perbaruiHrefWA();
+
+      if (fileFotoTerpilih && navigator.canShare && navigator.canShare({ files: [fileFotoTerpilih] })) {
+        try {
+          await navigator.share({
+            title: 'Amany Creative',
+            text: teks,
+            files: [fileFotoTerpilih]
+          });
+          document.getElementById('statusKontak').textContent = 'Menu bagikan dibuka beserta file foto.';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      document.getElementById('statusKontak').textContent = fileFotoTerpilih
+        ? `WhatsApp dibuka. Lampirkan foto "${fileFotoTerpilih.name}" langsung di chat WhatsApp.`
+        : 'WhatsApp dibuka dengan ringkasan pesan.';
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
