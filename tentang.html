@@ -22,11 +22,16 @@
     .blue-card { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease; }
     .blue-card:hover { transform: translateY(-5px); box-shadow: 0 20px 38px -16px rgba(29, 78, 216, 0.16); }
 
-    /* Animasi melayang */
+    /* Animasi melayang estetik & kalem */
     @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes driftSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(14px, -14px, 0) scale(1.04); }
+    }
     .float-a { animation: floatY 5s ease-in-out infinite; }
     .float-b { animation: floatY 6.5s ease-in-out infinite 1s; }
     .float-c { animation: floatY 7s ease-in-out infinite 2s; }
+    .ambient-drift { animation: driftSlow 14s ease-in-out infinite; }
     @keyframes swapIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .swap-in { animation: swapIn 0.35s ease; }
 
@@ -53,8 +58,8 @@
   <div class="fixed top-0 left-0 right-0 h-1 z-[60]"><div id="scrollBar" class="h-full bg-gradient-to-r from-blue-600 to-sky-400"></div></div>
 
   <!-- Aksen Cahaya Biru Lembut -->
-  <div class="pointer-events-none fixed -top-32 -left-32 w-96 h-96 bg-blue-300/35 rounded-full blur-3xl -z-10"></div>
-  <div class="pointer-events-none fixed top-1/2 -right-32 w-96 h-96 bg-sky-200/45 rounded-full blur-3xl -z-10"></div>
+  <div class="ambient-drift pointer-events-none fixed -top-32 -left-32 w-96 h-96 bg-blue-300/35 rounded-full blur-3xl -z-10"></div>
+  <div class="ambient-drift pointer-events-none fixed top-1/2 -right-32 w-96 h-96 bg-sky-200/45 rounded-full blur-3xl -z-10"></div>
 
   <!-- FLOATING PILL NAVBAR (5 HALAMAN) -->
   <div class="sticky top-4 z-50 px-4">
@@ -140,6 +145,7 @@
 
       <!-- Panel interaktif: Cocok untuk siapa -->
       <div class="lg:col-span-5 bg-gradient-to-br from-blue-900 via-blue-800 to-sky-900 text-white rounded-3xl p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+        <canvas id="tentangCanvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-80"></canvas>
         <div class="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-sky-400/20 blur-2xl"></div>
         <!-- Kartu mini melayang -->
         <div class="float-a pointer-events-none absolute top-5 right-5 w-14 h-16 rounded-xl bg-white/10 border border-white/20 p-2 hidden sm:block">
@@ -415,6 +421,82 @@
   <button id="toTop" type="button" aria-label="Kembali ke atas" class="hidden-btn fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-950/25">&uarr;</button>
 
   <script>
+    // 0. Animasi visual melayang estetik & kalem di panel Tentang Kami
+    const tCanvas = document.getElementById('tentangCanvas');
+    const tCtx = tCanvas ? tCanvas.getContext('2d') : null;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let tPhase = 0;
+    let tNodes = [];
+
+    function initTentangVisual() {
+      if (!tCanvas || !tCtx) return;
+      const rect = tCanvas.parentElement.getBoundingClientRect();
+      tCanvas.width = Math.max(1, Math.floor(rect.width));
+      tCanvas.height = Math.max(1, Math.floor(rect.height));
+      tNodes = [
+        { x: tCanvas.width * 0.22, y: tCanvas.height * 0.66, r: 34, vx: 0.08, vy: -0.06, ph: 0.4 },
+        { x: tCanvas.width * 0.72, y: tCanvas.height * 0.34, r: 46, vx: -0.07, vy: 0.06, ph: 1.7 },
+        { x: tCanvas.width * 0.52, y: tCanvas.height * 0.78, r: 24, vx: 0.09, vy: -0.05, ph: 2.9 }
+      ];
+      if (reducedMotion) renderTentangVisual();
+    }
+
+    function renderTentangVisual() {
+      if (!tCanvas || !tCtx) return;
+      const w = tCanvas.width;
+      const h = tCanvas.height;
+      tCtx.clearRect(0, 0, w, h);
+      tPhase += 0.015;
+
+      // Gelombang garis halus estetik
+      tCtx.save();
+      tCtx.strokeStyle = 'rgba(186, 230, 253, 0.20)';
+      tCtx.lineWidth = 1.2;
+      tCtx.beginPath();
+      for (let x = 0; x <= w; x += 12) {
+        const y = h * 0.56 + Math.sin(x * 0.018 + tPhase) * 14 + Math.cos(x * 0.009 - tPhase * 0.7) * 8;
+        if (x === 0) tCtx.moveTo(x, y);
+        else tCtx.lineTo(x, y);
+      }
+      tCtx.stroke();
+      tCtx.restore();
+
+      // Bingkai lingkaran & grid titik lembut melayang
+      tNodes.forEach((n) => {
+        if (!reducedMotion) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < n.r + 12 || n.x > w - n.r - 12) n.vx *= -1;
+          if (n.y < n.r + 12 || n.y > h - n.r - 12) n.vy *= -1;
+        }
+        const bobY = Math.sin(tPhase * 1.4 + n.ph) * 5;
+        tCtx.save();
+        tCtx.translate(n.x, n.y + bobY);
+        tCtx.strokeStyle = 'rgba(224, 242, 254, 0.24)';
+        tCtx.fillStyle = 'rgba(125, 211, 252, 0.06)';
+        tCtx.lineWidth = 1.1;
+        tCtx.beginPath();
+        tCtx.arc(0, 0, n.r, 0, Math.PI * 2);
+        tCtx.fill();
+        tCtx.stroke();
+
+        tCtx.fillStyle = 'rgba(224, 242, 254, 0.35)';
+        tCtx.beginPath();
+        tCtx.arc(n.r * 0.55, -n.r * 0.45, 2.2, 0, Math.PI * 2);
+        tCtx.fill();
+        tCtx.restore();
+      });
+
+      if (!reducedMotion) requestAnimationFrame(renderTentangVisual);
+    }
+
+    if (tCanvas && tCtx) {
+      initTentangVisual();
+      window.addEventListener('resize', initTentangVisual, { passive: true });
+      window.addEventListener('load', initTentangVisual);
+      if (!reducedMotion) renderTentangVisual();
+    }
+
     // 1. Segmen: Mahasiswa / Akademisi / UMKM
     const segData = {
       mahasiswa: { judul: 'Tugas, Presentasi & Event Kampus', desc: 'Poster tugas dan publikasi acara kampus yang rapi.', harga: 'Mulai Rp15rb' },
