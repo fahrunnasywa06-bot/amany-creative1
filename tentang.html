@@ -648,25 +648,27 @@
       const url = perbaruiHrefWA();
       await salinTeksDiam(teks);
 
-      if (fileFotoTerpilih && navigator.share && (!navigator.canShare || navigator.canShare({ files: [fileFotoTerpilih] }))) {
-        try {
-          await navigator.share({
-            title: 'Amany Creative',
-            text: teks,
-            files: [fileFotoTerpilih]
-          });
-          document.getElementById('statusKontak').textContent = 'Menu bagikan file dibuka. Pilih WhatsApp untuk mengirim foto dan pesan.';
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') {
-            document.getElementById('statusKontak').textContent = 'Pengiriman file dibatalkan.';
+      if (fileFotoTerpilih && typeof navigator.share === 'function') {
+        const bisaShareFile = !navigator.canShare || navigator.canShare({ files: [fileFotoTerpilih] });
+        if (bisaShareFile) {
+          try {
+            await navigator.share({ files: [fileFotoTerpilih], text: teks });
+            document.getElementById('statusKontak').textContent = 'Menu bagikan dibuka. Pilih WhatsApp untuk mengirim foto.';
             return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              document.getElementById('statusKontak').textContent = 'Pengiriman file dibatalkan.';
+              return;
+            }
           }
         }
+        document.getElementById('statusKontak').textContent = `Browser tidak mendukung kirim file langsung ke WA. Teks disalin—lampirkan foto "${fileFotoTerpilih.name}" di chat WA.`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
       }
 
       document.getElementById('statusKontak').textContent = fileFotoTerpilih
-        ? `WhatsApp dibuka. Teks sudah disalin—lampirkan atau tempel (Ctrl+V) file "${fileFotoTerpilih.name}" di chat WA.`
+        ? `WhatsApp dibuka. Teks disalin—lampirkan foto "${fileFotoTerpilih.name}" dari galeri/perangkat di chat WA.`
         : 'WhatsApp dibuka dengan ringkasan pesan.';
       window.open(url, '_blank', 'noopener,noreferrer');
     }
