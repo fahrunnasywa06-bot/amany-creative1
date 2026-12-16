@@ -448,7 +448,6 @@
       tCtx.clearRect(0, 0, w, h);
       tPhase += 0.015;
 
-      // Gelombang garis halus estetik
       tCtx.save();
       tCtx.strokeStyle = 'rgba(186, 230, 253, 0.20)';
       tCtx.lineWidth = 1.2;
@@ -461,7 +460,6 @@
       tCtx.stroke();
       tCtx.restore();
 
-      // Bingkai lingkaran & grid titik lembut melayang
       tNodes.forEach((n) => {
         if (!reducedMotion) {
           n.x += n.vx;
@@ -621,7 +619,7 @@
       }
       perbaruiHrefWA();
       document.getElementById('statusKontak').textContent = fileFotoTerpilih
-        ? `Membuka WhatsApp (6285647389408)... Jangan lupa kirim/lampirkan foto "${fileFotoTerpilih.name}" di chat WA.`
+        ? `Membuka WhatsApp (6285647389408)... Lampirkan/tempel foto "${fileFotoTerpilih.name}" di chat WA.`
         : 'Membuka WhatsApp (6285647389408) dengan isi form...';
     }
 
@@ -629,9 +627,15 @@
       e.preventDefault();
       const url = perbaruiHrefWA();
       document.getElementById('statusKontak').textContent = fileFotoTerpilih
-        ? `Pesan siap di WhatsApp (6285647389408). Silakan kirim foto "${fileFotoTerpilih.name}" di chat.`
+        ? `Pesan siap di WhatsApp (6285647389408). Lampirkan/tempel foto "${fileFotoTerpilih.name}" di chat.`
         : 'Pesan siap dikirim ke WhatsApp (6285647389408).';
       window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    async function salinTeksDiam(teks) {
+      try {
+        await navigator.clipboard?.writeText(teks);
+      } catch (e) {}
     }
 
     async function bagikanDenganFotoWA() {
@@ -642,23 +646,27 @@
       }
       const teks = susunPesanKontak();
       const url = perbaruiHrefWA();
+      await salinTeksDiam(teks);
 
-      if (fileFotoTerpilih && navigator.canShare && navigator.canShare({ files: [fileFotoTerpilih] })) {
+      if (fileFotoTerpilih && navigator.share && (!navigator.canShare || navigator.canShare({ files: [fileFotoTerpilih] }))) {
         try {
           await navigator.share({
             title: 'Amany Creative',
             text: teks,
             files: [fileFotoTerpilih]
           });
-          document.getElementById('statusKontak').textContent = 'Menu bagikan dibuka beserta file foto.';
+          document.getElementById('statusKontak').textContent = 'Menu bagikan file dibuka. Pilih WhatsApp untuk mengirim foto dan pesan.';
           return;
         } catch (err) {
-          if (err && err.name === 'AbortError') return;
+          if (err && err.name === 'AbortError') {
+            document.getElementById('statusKontak').textContent = 'Pengiriman file dibatalkan.';
+            return;
+          }
         }
       }
 
       document.getElementById('statusKontak').textContent = fileFotoTerpilih
-        ? `WhatsApp dibuka. Lampirkan foto "${fileFotoTerpilih.name}" langsung di chat WhatsApp.`
+        ? `WhatsApp dibuka. Teks sudah disalin—lampirkan atau tempel (Ctrl+V) file "${fileFotoTerpilih.name}" di chat WA.`
         : 'WhatsApp dibuka dengan ringkasan pesan.';
       window.open(url, '_blank', 'noopener,noreferrer');
     }
