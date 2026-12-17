@@ -619,16 +619,15 @@
       const urlWA = buatUrlWA(teks);
       await salinTeksDiam(teks);
 
-      const adalahHP = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-      if (adalahHP && fileFotoTerpilih && typeof navigator.share === 'function') {
+      if (fileFotoTerpilih && typeof navigator.share === 'function') {
         const bisaKirimFile = !navigator.canShare || navigator.canShare({ files: [fileFotoTerpilih] });
         if (bisaKirimFile) {
           try {
             await navigator.share({
-              files: [fileFotoTerpilih]
+              files: [fileFotoTerpilih],
+              text: teks
             });
-            document.getElementById('statusKontak').textContent = 'Foto dibagikan & teks sudah disalin. Jika chat WA belum terbuka, tempel (Paste) teks di chat WA.';
+            document.getElementById('statusKontak').textContent = 'Menu bagikan terbuka—pilih WhatsApp untuk mengirim pesan dan foto.';
             return;
           } catch (err) {
             if (err && err.name === 'AbortError') {
@@ -640,7 +639,7 @@
       }
 
       document.getElementById('statusKontak').textContent = fileFotoTerpilih
-        ? `Teks sudah disalin & WhatsApp dibuka. Lampirkan atau tempel (Ctrl+V) foto "${fileFotoTerpilih.name}" di chat WA.`
+        ? `WhatsApp dibuka & teks disalin. Lampirkan/tempel foto "${fileFotoTerpilih.name}" di chat WA.`
         : 'WhatsApp (6285647389408) dibuka dengan ringkasan pesan.';
       window.open(urlWA, '_blank', 'noopener,noreferrer');
     }
