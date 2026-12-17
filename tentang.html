@@ -272,7 +272,7 @@
           <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-3.5 py-1 rounded-full">Kontak &amp; Komplain</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">Sampaikan Pesan, Pertanyaan, atau Komplain</h2>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Lengkapi identitas pengguna, email, nomor kontak, tanggal, lampiran foto bila ada, serta isian komplain, pertanyaan, atau pesan lainnya. Setelah diisi, klik Kirim WA untuk mengirim ringkasan ke WhatsApp Amany Creative.
+            Lengkapi identitas pengguna, email, nomor kontak, tanggal, lampiran foto bila ada, serta isian komplain, pertanyaan, atau pesan lainnya. Setelah diisi, klik Kirim ke WhatsApp untuk mengirim ringkasan ke Amany Creative.
           </p>
           <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-4 space-y-2 text-xs text-slate-700">
             <div class="font-bold text-blue-900">Saluran Resmi Amany Creative</div>
@@ -336,12 +336,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a id="linkKirimWA" href="https://wa.me/6285647389408" target="_blank" rel="noopener noreferrer" onclick="siapkanLinkWA(event)" class="bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition inline-flex items-center gap-1.5">
-              <span>Kirim WA</span>
+            <button type="submit" id="btnKirimKontak" class="bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition inline-flex items-center gap-1.5">
+              <span>Kirim ke WhatsApp</span>
               <span aria-hidden="true">&rarr;</span>
-            </a>
-            <button type="button" onclick="bagikanDenganFotoWA()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full transition">
-              Kirim + Foto
             </button>
             <button type="button" onclick="salinPesanKontak()" class="bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs sm:text-sm font-bold px-5 py-3 rounded-full transition">
               Salin Teks
@@ -563,7 +560,6 @@
       document.getElementById('ukuranFileFoto').textContent = (file.size / 1024).toFixed(1) + ' KB';
       document.getElementById('wrapPreviewFoto').classList.remove('hidden');
       document.getElementById('btnHapusFoto').classList.remove('hidden');
-      perbaruiHrefWA();
     }
 
     function hapusFotoKontak() {
@@ -579,7 +575,6 @@
       document.getElementById('ukuranFileFoto').textContent = '';
       document.getElementById('wrapPreviewFoto').classList.add('hidden');
       document.getElementById('btnHapusFoto').classList.add('hidden');
-      perbaruiHrefWA();
     }
 
     function susunPesanKontak() {
@@ -602,34 +597,8 @@
       ].join('\n');
     }
 
-    function perbaruiHrefWA() {
-      const linkWA = document.getElementById('linkKirimWA');
-      if (!linkWA) return 'https://wa.me/6285647389408';
-      const url = 'https://wa.me/6285647389408?text=' + encodeURIComponent(susunPesanKontak());
-      linkWA.href = url;
-      return url;
-    }
-
-    function siapkanLinkWA(e) {
-      const form = document.getElementById('formKontak');
-      if (form && !form.checkValidity()) {
-        e.preventDefault();
-        form.reportValidity();
-        return;
-      }
-      perbaruiHrefWA();
-      document.getElementById('statusKontak').textContent = fileFotoTerpilih
-        ? `Membuka WhatsApp (6285647389408)... Lampirkan/tempel foto "${fileFotoTerpilih.name}" di chat WA.`
-        : 'Membuka WhatsApp (6285647389408) dengan isi form...';
-    }
-
-    function kirimKontakWA(e) {
-      e.preventDefault();
-      const url = perbaruiHrefWA();
-      document.getElementById('statusKontak').textContent = fileFotoTerpilih
-        ? `Pesan siap di WhatsApp (6285647389408). Lampirkan/tempel foto "${fileFotoTerpilih.name}" di chat.`
-        : 'Pesan siap dikirim ke WhatsApp (6285647389408).';
-      window.open(url, '_blank', 'noopener,noreferrer');
+    function buatUrlWA(teks) {
+      return 'https://wa.me/6285647389408?text=' + encodeURIComponent(teks);
     }
 
     async function salinTeksDiam(teks) {
@@ -638,44 +607,45 @@
       } catch (e) {}
     }
 
-    async function bagikanDenganFotoWA() {
+    async function kirimKontakWA(e) {
+      e.preventDefault();
       const form = document.getElementById('formKontak');
       if (form && !form.checkValidity()) {
         form.reportValidity();
         return;
       }
+
       const teks = susunPesanKontak();
-      const url = perbaruiHrefWA();
+      const urlWA = buatUrlWA(teks);
       await salinTeksDiam(teks);
 
       if (fileFotoTerpilih && typeof navigator.share === 'function') {
-        const bisaShareFile = !navigator.canShare || navigator.canShare({ files: [fileFotoTerpilih] });
-        if (bisaShareFile) {
+        const bisaKirimFile = !navigator.canShare || navigator.canShare({ files: [fileFotoTerpilih] });
+        if (bisaKirimFile) {
           try {
-            await navigator.share({ files: [fileFotoTerpilih], text: teks });
-            document.getElementById('statusKontak').textContent = 'Menu bagikan dibuka. Pilih WhatsApp untuk mengirim foto.';
+            await navigator.share({
+              files: [fileFotoTerpilih],
+              text: teks
+            });
+            document.getElementById('statusKontak').textContent = 'Menu bagikan terbuka—pilih WhatsApp untuk mengirim pesan dan foto.';
             return;
           } catch (err) {
             if (err && err.name === 'AbortError') {
-              document.getElementById('statusKontak').textContent = 'Pengiriman file dibatalkan.';
+              document.getElementById('statusKontak').textContent = 'Pengiriman dibatalkan.';
               return;
             }
           }
         }
-        document.getElementById('statusKontak').textContent = `Browser tidak mendukung kirim file langsung ke WA. Teks disalin—lampirkan foto "${fileFotoTerpilih.name}" di chat WA.`;
-        window.open(url, '_blank', 'noopener,noreferrer');
-        return;
       }
 
       document.getElementById('statusKontak').textContent = fileFotoTerpilih
-        ? `WhatsApp dibuka. Teks disalin—lampirkan foto "${fileFotoTerpilih.name}" dari galeri/perangkat di chat WA.`
-        : 'WhatsApp dibuka dengan ringkasan pesan.';
-      window.open(url, '_blank', 'noopener,noreferrer');
+        ? `WhatsApp dibuka & teks disalin. Lampirkan/tempel foto "${fileFotoTerpilih.name}" di chat WA.`
+        : 'WhatsApp (6285647389408) dibuka dengan ringkasan pesan.';
+      window.open(urlWA, '_blank', 'noopener,noreferrer');
     }
 
     function salinPesanKontak() {
       const teks = susunPesanKontak();
-      perbaruiHrefWA();
       navigator.clipboard?.writeText(teks).then(() => {
         document.getElementById('statusKontak').textContent = 'Ringkasan pesan berhasil disalin.';
       }).catch(() => {
