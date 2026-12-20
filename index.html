@@ -311,100 +311,53 @@
       </div>
     </section>
 
-    <!-- 5. TESTIMONI (GESER LIHAT / BERIKAN) -->
-    <section id="testimoni" class="fly-in rounded-[2.25rem] bg-white/90 backdrop-blur border border-blue-100 p-7 sm:p-10 shadow-sm space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Testimoni</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Kata Klien</h2>
-        </div>
-
-        <div class="inline-flex bg-blue-50 border border-blue-100 p-1 rounded-full self-start sm:self-auto">
-          <button type="button" id="tabLihatTesti" onclick="setModeTesti('lihat')" class="px-4 py-2 rounded-full text-xs font-bold bg-blue-700 text-white transition">
-            Lihat Testimoni
-          </button>
-          <button type="button" id="tabBeriTesti" onclick="setModeTesti('beri')" class="px-4 py-2 rounded-full text-xs font-bold text-blue-800 hover:bg-blue-100 transition">
+    <!-- 5. TESTIMONI (KOTAK KECIL, 2 TOMBOL SAJA, TANPA CONTOH AWAL) -->
+    <section id="testimoni" class="fly-in max-w-xl mx-auto w-full bg-white/90 backdrop-blur border border-blue-100 rounded-3xl px-5 py-4 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <span class="text-sm font-extrabold text-slate-900">Testimoni</span>
+        <div class="inline-flex bg-blue-50 border border-blue-100 p-1 rounded-full">
+          <button type="button" id="btnBeriTesti" onclick="bukaPanelTesti('beri')" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-blue-800 hover:bg-blue-100 transition">
             Berikan Testimoni
+          </button>
+          <button type="button" id="btnLihatTesti" onclick="bukaPanelTesti('lihat')" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-blue-800 hover:bg-blue-100 transition">
+            Lihat Testimoni
           </button>
         </div>
       </div>
 
-      <div class="overflow-hidden">
-        <div id="testiTrack" class="flex transition-transform duration-300 ease-out" style="transform: translateX(0%);">
-          <!-- Panel 1: Lihat Testimoni (3 kartu digeser kiri/kanan) -->
-          <div class="w-full shrink-0 space-y-4">
-            <div class="overflow-hidden">
-              <div id="testiSlideTrack" class="flex transition-transform duration-300 ease-out" style="transform: translateX(0%);">
-                <article class="w-full shrink-0 bg-blue-50/60 border border-blue-100 rounded-3xl p-6 sm:p-7">
-                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                    &ldquo;Tadinya bingung soalnya di web cuma ada poster sama infografis, sedangkan aku butuhnya desain PPT. Pas coba konsul via WA ternyata bisa sekalian dibantu. Responsif banget dan hasilnya memuaskan, lega banget akhirnya tugas presentasiku beres!&rdquo;
-                  </p>
-                  <div class="mt-4 pt-3 border-t border-blue-100 flex items-center justify-between text-xs">
-                    <span class="font-bold text-slate-900">Klien #01</span>
-                    <span class="font-semibold text-blue-700">Desain PPT (Konsul WA)</span>
-                  </div>
-                </article>
+      <!-- Panel baru muncul setelah tombol dipencet -->
+      <div id="panelTesti" class="hidden mt-4 pt-4 border-t border-blue-100 overflow-hidden">
+        <div id="testiModeTrack" class="flex transition-transform duration-300 ease-out" style="transform: translateX(0%);">
 
-                <article class="w-full shrink-0 bg-blue-50/60 border border-blue-100 rounded-3xl p-6 sm:p-7">
-                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                    &ldquo;Makasih ya kak, infografisnya ngebantu banget buat tugas kemarin. Materi yang numpuk di Word jadi ringkas dan enak dibaca. Jauh mending begini sih daripada pakai AI yang bikin sakit mata dan nggak ada feel-nya. Cepet juga, aman sebelum deadline.&rdquo;
-                  </p>
-                  <div class="mt-4 pt-3 border-t border-blue-100 flex items-center justify-between text-xs">
-                    <span class="font-bold text-slate-900">Klien #02</span>
-                    <span class="font-semibold text-blue-700">Infografis Tugas</span>
-                  </div>
-                </article>
-
-                <article class="w-full shrink-0 bg-blue-50/60 border border-blue-100 rounded-3xl p-6 sm:p-7">
-                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                    &ldquo;Udah empat kali bikin poster sama infografis di sini, selalu pas. Revisinya gampang, nggak ribet. Bakal langganan terus sih kayaknya.&rdquo;
-                  </p>
-                  <div class="mt-4 pt-3 border-t border-blue-100 flex items-center justify-between text-xs">
-                    <span class="font-bold text-slate-900">Klien #03</span>
-                    <span class="font-semibold text-blue-700">Poster &amp; Infografis</span>
-                  </div>
-                </article>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="geserTesti(-1)" class="px-3.5 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-bold transition">&larr;</button>
-                <button type="button" onclick="geserTesti(1)" class="px-3.5 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-bold transition">&rarr;</button>
-                <span id="testiCounter" class="text-xs font-semibold text-slate-500 ml-1">1 / 3</span>
-              </div>
-              <button type="button" onclick="setModeTesti('beri')" class="text-xs font-bold text-blue-700 hover:underline">
-                Tulis testimoni &rarr;
-              </button>
-            </div>
-          </div>
-
-          <!-- Panel 2: Berikan Testimoni -->
+          <!-- Sub-panel 0: Berikan Testimoni -->
           <div class="w-full shrink-0">
-            <form id="formTestiIndex" onsubmit="kirimTestiWA(event)" class="bg-blue-50/50 border border-blue-100 rounded-3xl p-5 sm:p-6 space-y-3.5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input id="testiNama" type="text" required placeholder="Nama / Inisial" class="rounded-2xl border border-blue-100 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
-                <select id="testiLayanan" class="rounded-2xl border border-blue-100 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
-                  <option value="Poster">Poster</option>
-                  <option value="Infografis">Infografis</option>
-                  <option value="Bundling 3 Desain">Bundling 3 Desain</option>
-                  <option value="Desain PPT (Konsul WA)">Desain PPT (Konsul WA)</option>
-                </select>
-              </div>
-              <textarea id="testiPesan" rows="3" required placeholder="Tulis testimoni singkatmu..." class="w-full rounded-2xl border border-blue-100 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500"></textarea>
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <button type="submit" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-5 py-2.5 rounded-full transition">
-                    Kirim ke WA &rarr;
-                  </button>
-                  <button type="button" onclick="setModeTesti('lihat')" class="bg-white hover:bg-blue-50 border border-blue-100 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-full transition">
-                    Kembali lihat
-                  </button>
-                </div>
-                <span id="statusTestiIndex" class="text-[11px] font-semibold text-slate-500">Dikirim ke WA 6285647389408</span>
+            <form id="formTestiLokal" onsubmit="simpanTestiLokal(event)" class="space-y-2.5">
+              <input id="inputTestiNama" type="text" required placeholder="Nama" class="w-full rounded-xl border border-blue-100 bg-blue-50/40 px-3.5 py-2 text-xs focus:bg-white focus:outline-none focus:border-blue-500">
+              <textarea id="inputTestiIsi" rows="2" required placeholder="Tulis testimoni..." class="w-full rounded-xl border border-blue-100 bg-blue-50/40 px-3.5 py-2 text-xs focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <button type="submit" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-full transition">
+                  Simpan
+                </button>
+                <span id="statusTestiLokal" class="text-[11px] font-semibold text-blue-700"></span>
               </div>
             </form>
           </div>
+
+          <!-- Sub-panel 1: Lihat Testimoni (geser kiri/kanan) -->
+          <div class="w-full shrink-0 space-y-3">
+            <div class="overflow-hidden">
+              <div id="testiCardsTrack" class="flex transition-transform duration-300 ease-out" style="transform: translateX(0%);"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="geserTestiLokal(-1)" class="px-3 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold">&larr;</button>
+                <button type="button" onclick="geserTestiLokal(1)" class="px-3 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold">&rarr;</button>
+                <span id="counterTestiLokal" class="text-slate-500 font-semibold ml-1">0 / 0</span>
+              </div>
+              <button type="button" onclick="hapusTestiAktif()" id="btnHapusTesti" class="hidden text-[11px] font-bold text-rose-600 hover:underline">Hapus</button>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -683,32 +636,104 @@
     }
     setTab('poster');
 
-    // 4b. Testimoni geser (Lihat / Berikan)
-    let testiIdx = 0;
-    const totalTesti = document.querySelectorAll('#testiSlideTrack > article').length;
+    // 4b. Testimoni lokal (tanpa contoh awal, geser kiri/kanan)
+    const TESTI_KEY = 'ac_testi_lokal_v1';
+    let testiMode = null;
+    let testiSlide = 0;
 
-    function setModeTesti(mode) {
-      const isBeri = mode === 'beri';
-      document.getElementById('testiTrack').style.transform = isBeri ? 'translateX(-100%)' : 'translateX(0%)';
-      document.getElementById('tabLihatTesti').className = 'px-4 py-2 rounded-full text-xs font-bold transition ' + (!isBeri ? 'bg-blue-700 text-white' : 'text-blue-800 hover:bg-blue-100');
-      document.getElementById('tabBeriTesti').className = 'px-4 py-2 rounded-full text-xs font-bold transition ' + (isBeri ? 'bg-blue-700 text-white' : 'text-blue-800 hover:bg-blue-100');
+    function bacaTesti() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(TESTI_KEY) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch (e) {
+        return [];
+      }
     }
 
-    function geserTesti(step) {
-      testiIdx = (testiIdx + step + totalTesti) % totalTesti;
-      document.getElementById('testiSlideTrack').style.transform = `translateX(-${testiIdx * 100}%)`;
-      document.getElementById('testiCounter').textContent = `${testiIdx + 1} / ${totalTesti}`;
+    function tulisTesti(arr) {
+      try { localStorage.setItem(TESTI_KEY, JSON.stringify(arr)); } catch (e) {}
     }
 
-    function kirimTestiWA(e) {
+    function escHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderTestiLokal() {
+      const list = bacaTesti();
+      const track = document.getElementById('testiCardsTrack');
+      const counter = document.getElementById('counterTestiLokal');
+      const btnHapus = document.getElementById('btnHapusTesti');
+
+      if (!list.length) {
+        testiSlide = 0;
+        track.style.transform = 'translateX(0%)';
+        track.innerHTML = '<div class="w-full shrink-0 rounded-2xl bg-blue-50/60 border border-blue-100 px-4 py-3 text-xs text-slate-500">Belum ada testimoni.</div>';
+        counter.textContent = '0 / 0';
+        btnHapus.classList.add('hidden');
+        return;
+      }
+
+      if (testiSlide >= list.length) testiSlide = 0;
+      track.innerHTML = list.map((item) => `
+        <article class="w-full shrink-0 rounded-2xl bg-blue-50/60 border border-blue-100 px-4 py-3.5 space-y-1.5">
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">&ldquo;${escHtml(item.isi)}&rdquo;</p>
+          <div class="text-[11px] font-bold text-blue-800">${escHtml(item.nama)}</div>
+        </article>
+      `).join('');
+      track.style.transform = `translateX(-${testiSlide * 100}%)`;
+      counter.textContent = `${testiSlide + 1} / ${list.length}`;
+      btnHapus.classList.remove('hidden');
+    }
+
+    function bukaPanelTesti(mode) {
+      const panel = document.getElementById('panelTesti');
+      const btnBeri = document.getElementById('btnBeriTesti');
+      const btnLihat = document.getElementById('btnLihatTesti');
+
+      if (testiMode === mode && !panel.classList.contains('hidden')) {
+        panel.classList.add('hidden');
+        testiMode = null;
+        btnBeri.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold text-blue-800 hover:bg-blue-100 transition';
+        btnLihat.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold text-blue-800 hover:bg-blue-100 transition';
+        return;
+      }
+
+      testiMode = mode;
+      panel.classList.remove('hidden');
+      const isLihat = mode === 'lihat';
+      document.getElementById('testiModeTrack').style.transform = isLihat ? 'translateX(-100%)' : 'translateX(0%)';
+      btnBeri.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold transition ' + (!isLihat ? 'bg-blue-700 text-white' : 'text-blue-800 hover:bg-blue-100');
+      btnLihat.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold transition ' + (isLihat ? 'bg-blue-700 text-white' : 'text-blue-800 hover:bg-blue-100');
+      if (isLihat) renderTestiLokal();
+    }
+
+    function simpanTestiLokal(e) {
       e.preventDefault();
-      const nama = document.getElementById('testiNama').value.trim();
-      const layanan = document.getElementById('testiLayanan').value;
-      const pesan = document.getElementById('testiPesan').value.trim();
-      const teks = `Halo Amany Creative, saya mau kirim testimoni:\nNama: ${nama}\nLayanan: ${layanan}\nTestimoni: ${pesan}`;
-      const url = 'https://wa.me/6285647389408?text=' + encodeURIComponent(teks);
-      document.getElementById('statusTestiIndex').textContent = 'WhatsApp dibuka dengan draf testimoni.';
-      window.open(url, '_blank', 'noopener,noreferrer');
+      const nama = document.getElementById('inputTestiNama').value.trim();
+      const isi = document.getElementById('inputTestiIsi').value.trim();
+      if (!nama || !isi) return;
+      const list = bacaTesti();
+      list.unshift({ nama, isi });
+      tulisTesti(list);
+      testiSlide = 0;
+      document.getElementById('formTestiLokal').reset();
+      document.getElementById('statusTestiLokal').textContent = 'Tersimpan.';
+      renderTestiLokal();
+    }
+
+    function geserTestiLokal(step) {
+      const list = bacaTesti();
+      if (!list.length) return;
+      testiSlide = (testiSlide + step + list.length) % list.length;
+      renderTestiLokal();
+    }
+
+    function hapusTestiAktif() {
+      const list = bacaTesti();
+      if (!list.length) return;
+      list.splice(testiSlide, 1);
+      tulisTesti(list);
+      renderTestiLokal();
     }
 
     // 5. Live Motion Showreel di Hero
