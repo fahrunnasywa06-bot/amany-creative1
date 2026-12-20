@@ -380,7 +380,7 @@
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-300/70">
-        <p>&copy; 2026 Amany Creative. Etalase Portofolio &amp; Pusat Pemesanan Desain Grafis.</p>
+        <p>&copy; 2026 Amany Creative — Fahrun Nasywa Jilan Amany Nur Syahida (NIM 062502033).</p>
         <p>Ukuran Sosmed / Cetak • Revisi Minor • Pembayaran DP 50%</p>
       </div>
     </div>
@@ -452,8 +452,10 @@
     renderShowcase();
     startAuto();
     const stageEl = document.getElementById('showcaseStage');
-    stageEl.addEventListener('mouseenter', stopAuto);
-    stageEl.addEventListener('mouseleave', startAuto);
+    if (stageEl) {
+      stageEl.addEventListener('mouseenter', stopAuto);
+      stageEl.addEventListener('mouseleave', startAuto);
+    }
     document.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') geserKarya(-1);
       if (e.key === 'ArrowRight') geserKarya(1);
